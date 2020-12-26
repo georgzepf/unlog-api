@@ -17,3 +17,5 @@ export const routes: Routes = {
     }
   }
 };
+
+export const providerExtensionRecordTable: string = 'provider_extension_records';

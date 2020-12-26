@@ -1,5 +1,6 @@
 import { Database as DenoDatabase } from 'https://deno.land/x/denodb/mod.ts';
 import { mongoUri, mongoDb } from '../config/config.ts';
+import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
 
 export default class Database {
   private readonly mongoDatabase: DenoDatabase;
@@ -12,7 +13,7 @@ export default class Database {
   }
 
   public async linkDatabaseModels(): Promise<void> {
-    //
+    this.mongoDatabase.link([ ProviderExtensionRecordModel ]);
     await this.mongoDatabase.sync();
   }
 }
