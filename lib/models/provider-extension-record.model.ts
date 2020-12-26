@@ -7,7 +7,8 @@ export default class ProviderExtensionRecordModel extends Model {
 
   static fields = {
     _id: { primaryKey: true },
-    emailAddressRequestUrl: DATA_TYPES.STRING,
+    providerIdentifier: DATA_TYPES.STRING,
+    providerDomains: DATA_TYPES.JSON,
     urlBlacklist: DATA_TYPES.JSON
   };
 
