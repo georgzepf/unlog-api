@@ -1,4 +1,5 @@
-import { Router } from 'https://deno.land/x/oak/mod.ts';
+import { Router, RouterContext } from 'https://deno.land/x/oak/mod.ts';
+import { Routes } from '../../../types/routes.interface.ts';
 import { providerExtensionRoutes } from '../../../config/config.ts';
 import ProviderExtensionController from '../controllers/provider-extension.controller.ts';
 
@@ -14,8 +15,10 @@ export default class ProviderExtensionRouter {
   }
 
   private configure(): void {
-    const { path: providerExtensionPath, subRoutes: { emailAddress } } = providerExtensionRoutes;
+    const { path: providerExtensionPath, subRoutes: { emailAddress } }: Routes = providerExtensionRoutes;
 
-    this.router.get(providerExtensionPath + emailAddress?.path, this.providerExtensionController.requestEmailAddress);
+    this.router.get(providerExtensionPath + emailAddress?.path, async (context: RouterContext): Promise<void> => {
+      await this.providerExtensionController.getEmailAddressRecord(context);
+    });
   }
 }
