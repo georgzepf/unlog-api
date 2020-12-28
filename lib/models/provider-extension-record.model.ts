@@ -9,10 +9,10 @@ export default class ProviderExtensionRecordModel extends Model {
     _id: { primaryKey: true },
     providerIdentifier: DATA_TYPES.STRING,
     providerDomains: DATA_TYPES.JSON,
-    urlBlacklist: DATA_TYPES.JSON
+    domainBlacklist: DATA_TYPES.JSON
   };
 
   static defaults = {
-    urlBlacklist: JSON.stringify([])
+    domainBlacklist: JSON.stringify([])
   };
 }
