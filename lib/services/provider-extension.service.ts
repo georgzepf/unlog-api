@@ -15,8 +15,8 @@ export default class ProviderExtensionService {
   }
 
   public async buildEmailAddressRecord(emailAddressRequestBody: EmailAddressRequestBody): Promise<EmailAddressRecord> {
-    const { data: { currentDomain, failedProviderDomains } }: EmailAddressRequestBody = emailAddressRequestBody;
-    await this.selectProviderDomain(currentDomain, failedProviderDomains);
+    const { data: { currentDomain, failedEmailAddressRecords } }: EmailAddressRequestBody = emailAddressRequestBody;
+    await this.selectProviderDomain(currentDomain, failedEmailAddressRecords);
     const emailAddressIdentifier: string = ProviderExtensionService.generateEmailAddressIdentifier();
     const emailAddress: EmailAddress = {
       identifier: emailAddressIdentifier,
@@ -25,20 +25,50 @@ export default class ProviderExtensionService {
     return { providerIdentifier: this.providerDomainRecord!.providerIdentifier, emailAddress };
   }
 
-  private async selectProviderDomain(currentDomain: string, failedProviderDomains: string[]): Promise<void> {
+  private async selectProviderDomain(currentDomain: string, failedEmailAddressRecords: EmailAddressRecord[]): Promise<void> {
     // ProviderExtensionRecord -> PER
     const pERCount: number = await ProviderExtensionRepository.count();
     const randomPERIndex: number = Math.floor(Math.random() * pERCount);
     if (this.excludedProviderExtensionRecordIndices.includes(randomPERIndex)) {
-      await this.selectProviderDomain(currentDomain, failedProviderDomains);
+      await this.selectProviderDomain(currentDomain, failedEmailAddressRecords);
     }
 
-    const randomPER: ProviderExtensionRecord = await ProviderExtensionRepository.find(randomPERIndex);
+    const randomPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIndex(randomPERIndex);
     const randomPERProviderIdentifier: string = randomPER.providerIdentifier;
     const randomPERProviderDomains: string[] = JSON.parse(randomPER.providerDomains);
     const randomPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(randomPER.domainBlacklist);
 
-    let excludedPERProviderDomains: string[] = failedProviderDomains;
+    let excludedPERProviderDomains: string[] = [];
+    for (const failedEmailAddressRecord of failedEmailAddressRecords) {
+      excludedPERProviderDomains.push(failedEmailAddressRecord.emailAddress.providerDomain);
+
+      const outdatedPERIdentifier: string = failedEmailAddressRecord.providerIdentifier;
+      const outdatedPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIdentifier(outdatedPERIdentifier);
+      const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(outdatedPER.domainBlacklist);
+
+      let isOutdatedPERDomainBlacklistModified: boolean = false;
+      outdatedPERDomainBlacklist.forEach((outdatedPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
+        if (outdatedPERDomainBlacklistEntry.domain === currentDomain) {
+          outdatedPERDomainBlacklistEntry.providerDomains.push(failedEmailAddressRecord.emailAddress.providerDomain);
+          isOutdatedPERDomainBlacklistModified = true;
+        }
+      });
+
+      if (!isOutdatedPERDomainBlacklistModified) {
+        const newOutdatedPERDomainBlacklistEntry: DomainBlacklistEntry = {
+          domain: currentDomain,
+          providerDomains: [ failedEmailAddressRecord.emailAddress.providerDomain ]
+        };
+        outdatedPERDomainBlacklist.push(newOutdatedPERDomainBlacklistEntry);
+        isOutdatedPERDomainBlacklistModified = true;
+      }
+
+      if (isOutdatedPERDomainBlacklistModified) {
+        outdatedPER.domainBlacklist = JSON.stringify(outdatedPERDomainBlacklist);
+        await ProviderExtensionRepository.updateModified(outdatedPER);
+      }
+    }
+
     randomPERDomainBlacklist.forEach((randomPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
       if (randomPERDomainBlacklistEntry.domain === currentDomain) {
         excludedPERProviderDomains = excludedPERProviderDomains.concat(randomPERDomainBlacklistEntry.providerDomains);
@@ -61,7 +91,7 @@ export default class ProviderExtensionService {
 
     if (!this.providerDomainRecord) {
       this.excludedProviderExtensionRecordIndices.push(randomPERIndex);
-      await this.selectProviderDomain(currentDomain, failedProviderDomains);
+      await this.selectProviderDomain(currentDomain, failedEmailAddressRecords);
     }
   }
 

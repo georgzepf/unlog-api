@@ -6,8 +6,19 @@ export default class ProviderExtensionRepository {
     return await ProviderExtensionRecordModel.count() || 0;
   }
 
-  public static async find(providerExtensionRecordIndex: number): Promise<ProviderExtensionRecord> {
+  public static async findByIndex(providerExtensionRecordIndex: number): Promise<ProviderExtensionRecord> {
     const providerExtensionRecords: ProviderExtensionRecord[] = await ProviderExtensionRecordModel.all() as ProviderExtensionRecord[];
     return providerExtensionRecords[providerExtensionRecordIndex];
+  }
+
+  public static async findByIdentifier(providerExtensionRecordIdentifier: string): Promise<ProviderExtensionRecord> {
+    const providerExtensionRecordIdentifierQuery: { providerIdentifier: string } = { providerIdentifier: providerExtensionRecordIdentifier };
+    const unresolvedProviderExtensionRecords: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel.where(providerExtensionRecordIdentifierQuery);
+    const [ resolvedProviderExtensionRecord ]: ProviderExtensionRecord[] = await unresolvedProviderExtensionRecords.get() as ProviderExtensionRecord[];
+    return resolvedProviderExtensionRecord;
+  }
+
+  public static async updateModified(modifiedProviderExtensionRecord: ProviderExtensionRecord): Promise<ProviderExtensionRecord> {
+    return await modifiedProviderExtensionRecord.update();
   }
 }

@@ -4,7 +4,7 @@ export default interface ProviderExtensionRecord extends ProviderExtensionRecord
   readonly _id: number;
   readonly providerIdentifier: string;
   readonly providerDomains: string;
-  readonly domainBlacklist: string;
+  domainBlacklist: string;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
