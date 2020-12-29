@@ -8,10 +8,11 @@ export const mongoUri: string = Deno.env.get('MONGO_URI')!;
 export const mongoDb: string = Deno.env.get('MONGO_DB')!;
 
 export const providerExtensionRoutes: Routes = {
-  path: RoutePaths.providerExtension,
+  path: RoutePaths.PROVIDER_EXTENSION,
   subRoutes: {
-    emailAddress: {
-      path: RoutePaths.emailAddress
+    EMAIL_ADDRESS: {
+      path: RoutePaths.EMAIL_ADDRESS,
+      subRoutes: {}
     }
   }
 };

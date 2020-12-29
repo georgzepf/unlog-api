@@ -15,7 +15,7 @@ export default class ProviderExtensionRouter {
   }
 
   private configure(): void {
-    const { path: providerExtensionPath, subRoutes: { emailAddress } }: Routes = providerExtensionRoutes;
+    const { path: providerExtensionPath, subRoutes: { EMAIL_ADDRESS: emailAddress } }: Routes = providerExtensionRoutes;
 
     this.router.get(providerExtensionPath + emailAddress?.path, async (context: RouterContext): Promise<void> => {
       await this.providerExtensionController.getEmailAddressRecord(context);
