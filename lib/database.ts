@@ -1,9 +1,9 @@
-import { Database as DenoDatabase } from 'https://deno.land/x/denodb/mod.ts';
+import { Database as DenoDatabase } from 'https://raw.githubusercontent.com/zepfgeorg/denodb/master/mod.ts'; // todo replace once merged
 import { mongoUri, mongoDb } from '../config/config.ts';
 import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
 
 export default class Database {
-  private readonly mongoDatabase: DenoDatabase;
+  protected readonly mongoDatabase: DenoDatabase;
 
   constructor() {
     this.mongoDatabase = new DenoDatabase('mongo', {
