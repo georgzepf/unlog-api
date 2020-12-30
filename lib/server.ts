@@ -17,8 +17,8 @@ export default class Server {
   private async configure(): Promise<void> {
     await this.database.linkDatabaseModels();
 
-    this.app.use(this.rootRouter.router.routes());
-    this.app.use(this.rootRouter.router.allowedMethods());
+    this.app.use(this.rootRouter.rootRouter.routes());
+    this.app.use(this.rootRouter.rootRouter.allowedMethods());
   }
 
   public async start(): Promise<void> {
