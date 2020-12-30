@@ -49,7 +49,7 @@ export default class ProviderExtensionService {
       const outdatedPER: ProviderExtensionRecord = await this.providerExtensionRepository.findByIdentifier(outdatedPERIdentifier);
       const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(outdatedPER.domainBlacklist);
 
-      let isOutdatedPERDomainBlacklistModified: boolean = false;
+      let isOutdatedPERDomainBlacklistModified = false;
       outdatedPERDomainBlacklist.forEach((outdatedPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
         if (outdatedPERDomainBlacklistEntry.domain === currentDomain) {
           outdatedPERDomainBlacklistEntry.providerDomains.push(failedEmailAddressRecord.emailAddress.providerDomain);
@@ -78,7 +78,7 @@ export default class ProviderExtensionService {
       }
     });
 
-    let availablePERProviderDomains: string[] = [];
+    const availablePERProviderDomains: string[] = [];
     randomPERProviderDomains.forEach((randomPERProviderDomain: string): void => {
       if (!excludedPERProviderDomains.includes(randomPERProviderDomain)) {
         availablePERProviderDomains.push(randomPERProviderDomain);
