@@ -1,4 +1,4 @@
-import TestingDatabase from '../tests/database/index.ts';
+import TestingDatabase from '../tests/helpers/database/index.ts';
 
 Deno.test({
   name: 'database connection',
