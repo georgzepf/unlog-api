@@ -1,5 +1,6 @@
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
+import EmailAddressRequestBody from '../../types/requests/email-address-request-body.interface.ts';
 
 export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'>[] = [
   {
@@ -17,7 +18,7 @@ export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | '
       },
       {
         domain: 'blacklisted-domain2.com',
-        providerDomains: [ 'provider1-domain1.com', 'provider1-domain2.com' ]
+        providerDomains: [ 'provider1-domain1.com', 'provider1-domain2.com', 'provider1-domain3.com' ]
       }
     ])
   },
@@ -47,4 +48,48 @@ export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | '
 export const newTestingPERDomainBlacklistEntry: DomainBlacklistEntry = {
   domain: 'blacklisted-domain4.com',
   providerDomains: [ 'provider1-domain1.com' ]
+};
+
+export const plainTestingEmailAddressRequestBody: EmailAddressRequestBody = {
+  data: {
+    currentDomain: 'domain.com',
+    failedEmailAddressRecords: []
+  }
+};
+
+export const blacklistedTestingEmailAddressRequestBody: EmailAddressRequestBody = {
+  data: {
+    currentDomain: 'blacklisted-domain2.com',
+    failedEmailAddressRecords: []
+  }
+};
+
+export const knownFailedTestingEmailAddressRequestBody: EmailAddressRequestBody = {
+  data: {
+    currentDomain: 'blacklisted-domain3.com',
+    failedEmailAddressRecords: [
+      {
+        providerIdentifier: 'Provider2Com',
+        emailAddress: {
+          identifier: '4cvv6xav',
+          providerDomain: 'provider2-domain4.com'
+        }
+      }
+    ]
+  }
+};
+
+export const unknownFailedTestingEmailAddressRequestBody: EmailAddressRequestBody = {
+  data: {
+    currentDomain: 'blacklisted-domain5.com',
+    failedEmailAddressRecords: [
+      {
+        providerIdentifier: 'Provider2Com',
+        emailAddress: {
+          identifier: '79yqh87a',
+          providerDomain: 'provider2-domain6.com'
+        }
+      }
+    ]
+  }
 };

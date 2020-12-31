@@ -1,12 +1,13 @@
-import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
+import Repository from '../../types/repository.interface.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
+import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
 
-export default class ProviderExtensionRepository {
-  public static async count(providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel): Promise<number> {
+export default class ProviderExtensionRepository implements Repository<ProviderExtensionRecord> {
+  public async count(providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel): Promise<number> {
     return await providerExtensionRecordModel.count() || 0;
   }
 
-  public static async findByIndex(
+  public async findByIndex(
     providerExtensionRecordIndex: number,
     providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel
   ): Promise<ProviderExtensionRecord> {
@@ -14,7 +15,7 @@ export default class ProviderExtensionRepository {
     return providerExtensionRecords[providerExtensionRecordIndex];
   }
 
-  public static async findByIdentifier(
+  public async findByIdentifier(
     providerExtensionRecordIdentifier: string,
     providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel
   ): Promise<ProviderExtensionRecord> {
@@ -24,7 +25,7 @@ export default class ProviderExtensionRepository {
     return resolvedProviderExtensionRecord;
   }
 
-  public static async updateModified(modifiedProviderExtensionRecord: ProviderExtensionRecord): Promise<ProviderExtensionRecord> {
+  public async updateModified(modifiedProviderExtensionRecord: ProviderExtensionRecord): Promise<ProviderExtensionRecord> {
     return await modifiedProviderExtensionRecord.update();
   }
 }

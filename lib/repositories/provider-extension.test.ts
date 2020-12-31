@@ -1,7 +1,7 @@
 import TestingDatabase from '../../tests/helpers/database/index.ts';
 import ProviderExtensionRepository from './provider-extension.repository.ts';
 import TestingPERModel from '../../tests/helpers/database/models/testing-per.model.ts';
-import { assertEquals } from 'https://deno.land/std/testing/asserts.ts';
+import { assertEquals, assertArrayIncludes } from 'https://deno.land/std/testing/asserts.ts';
 import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
@@ -13,7 +13,8 @@ Deno.test({
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const pERCount: number = await ProviderExtensionRepository.count(TestingPERModel);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
+    const pERCount: number = await providerExtensionRepository.count(TestingPERModel);
 
     await testingDatabase.close();
 
@@ -27,7 +28,8 @@ Deno.test({
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
 
-    const pERCount: number = await ProviderExtensionRepository.count(TestingPERModel);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
+    const pERCount: number = await providerExtensionRepository.count(TestingPERModel);
 
     await testingDatabase.close();
 
@@ -42,7 +44,8 @@ Deno.test({
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const foundPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIndex(0, TestingPERModel);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0, TestingPERModel);
 
     await testingDatabase.close();
 
@@ -57,7 +60,8 @@ Deno.test({
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const foundPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier, TestingPERModel);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier, TestingPERModel);
 
     await testingDatabase.close();
 
@@ -78,11 +82,14 @@ Deno.test({
     firstPERDomainBlacklist.push(newTestingPERDomainBlacklistEntry);
     firstPER.domainBlacklist = JSON.stringify(firstPERDomainBlacklist);
 
-    await ProviderExtensionRepository.updateModified(firstPER);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
+    await providerExtensionRepository.updateModified(firstPER);
+
     const updatedFirstPER: ProviderExtensionRecord = await TestingPERModel.first() as ProviderExtensionRecord;
+    const updatedFirstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(updatedFirstPER.domainBlacklist);
 
     await testingDatabase.close();
 
-    assertEquals(updatedFirstPER.domainBlacklist, JSON.stringify(firstPERDomainBlacklist));
+    assertArrayIncludes(updatedFirstPERDomainBlacklist, [ newTestingPERDomainBlacklistEntry ]);
   }
 });
