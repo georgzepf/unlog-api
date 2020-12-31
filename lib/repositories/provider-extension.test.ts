@@ -2,22 +2,22 @@ import TestingDatabase from '../../tests/helpers/database/index.ts';
 import ProviderExtensionRepository from './provider-extension.repository.ts';
 import TestingPERModel from '../../tests/helpers/database/models/testing-per.model.ts';
 import { assertEquals } from 'https://deno.land/std/testing/asserts.ts';
+import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 Deno.test({
-  name: 'ProviderExtensionRepository count method with two database entries',
+  name: `ProviderExtensionRepository count method with ${testingPERs.length} database entries`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const pERCount: number = await providerExtensionRepository.count();
+    const pERCount: number = await ProviderExtensionRepository.count(TestingPERModel);
 
     await testingDatabase.close();
 
-    assertEquals(pERCount, 2);
+    assertEquals(pERCount, testingPERs.length);
   }
 });
 
@@ -27,8 +27,7 @@ Deno.test({
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
 
-    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const pERCount: number = await providerExtensionRepository.count();
+    const pERCount: number = await ProviderExtensionRepository.count(TestingPERModel);
 
     await testingDatabase.close();
 
@@ -43,28 +42,26 @@ Deno.test({
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0);
+    const foundPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIndex(0, TestingPERModel);
 
     await testingDatabase.close();
 
-    assertEquals(foundPER.providerIdentifier, 'Provider1Com');
+    assertEquals(foundPER.providerIdentifier, testingPERs[0].providerIdentifier);
   }
 });
 
 Deno.test({
-  name: 'ProviderExtensionRepository findByIdentifier method with identifier \'Provider1Com\'',
+  name: `ProviderExtensionRepository findByIdentifier method with identifier '${testingPERs[0].providerIdentifier}'`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier('Provider1Com');
+    const foundPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier, TestingPERModel);
 
     await testingDatabase.close();
 
-    assertEquals(foundPER.providerIdentifier, 'Provider1Com');
+    assertEquals(foundPER.providerIdentifier, testingPERs[0].providerIdentifier);
   }
 });
 
@@ -78,12 +75,7 @@ Deno.test({
     const firstPER: ProviderExtensionRecord = await TestingPERModel.first() as ProviderExtensionRecord;
     const firstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(firstPER.domainBlacklist);
 
-    const newFirstPERDomainBlacklistEntry: DomainBlacklistEntry = {
-      domain: 'blacklisted-domain4.com',
-      providerDomains: [ 'provider1-domain1.com' ]
-    };
-
-    firstPERDomainBlacklist.push(newFirstPERDomainBlacklistEntry);
+    firstPERDomainBlacklist.push(newTestingPERDomainBlacklistEntry);
     firstPER.domainBlacklist = JSON.stringify(firstPERDomainBlacklist);
 
     await ProviderExtensionRepository.updateModified(firstPER);

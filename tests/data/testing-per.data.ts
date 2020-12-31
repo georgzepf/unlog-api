@@ -1,4 +1,5 @@
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
+import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'>[] = [
   {
@@ -42,3 +43,8 @@ export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | '
     ])
   }
 ];
+
+export const newTestingPERDomainBlacklistEntry: DomainBlacklistEntry = {
+  domain: 'blacklisted-domain4.com',
+  providerDomains: [ 'provider1-domain1.com' ]
+};

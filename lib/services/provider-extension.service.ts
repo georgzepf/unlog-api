@@ -1,20 +1,17 @@
 import ProviderDomainRecord from '../../types/provider-extension/provider-domain-record.interface.ts';
-import ProviderExtensionRepository from '../repositories/provider-extension.repository.ts';
-import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
 import EmailAddressRequestBody from '../../types/requests/email-address-request-body.interface.ts';
 import EmailAddressRecord from '../../types/email-address/email-address-record.interface.ts';
 import EmailAddress from '../../types/email-address/email-address.interface.ts';
+import ProviderExtensionRepository from '../repositories/provider-extension.repository.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 export default class ProviderExtensionService {
   private providerDomainRecord?: ProviderDomainRecord;
   private excludedProviderExtensionRecordIndices: number[];
-  private readonly providerExtensionRepository: ProviderExtensionRepository;
 
   constructor() {
     this.excludedProviderExtensionRecordIndices = [];
-    this.providerExtensionRepository = new ProviderExtensionRepository(ProviderExtensionRecordModel);
   }
 
   public async buildEmailAddressRecord(emailAddressRequestBody: EmailAddressRequestBody): Promise<EmailAddressRecord> {
@@ -30,13 +27,13 @@ export default class ProviderExtensionService {
 
   private async selectProviderDomain(currentDomain: string, failedEmailAddressRecords: EmailAddressRecord[]): Promise<void> {
     // ProviderExtensionRecord -> PER
-    const pERCount: number = await this.providerExtensionRepository.count();
+    const pERCount: number = await ProviderExtensionRepository.count();
     const randomPERIndex: number = Math.floor(Math.random() * pERCount);
     if (this.excludedProviderExtensionRecordIndices.includes(randomPERIndex)) {
       await this.selectProviderDomain(currentDomain, failedEmailAddressRecords);
     }
 
-    const randomPER: ProviderExtensionRecord = await this.providerExtensionRepository.findByIndex(randomPERIndex);
+    const randomPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIndex(randomPERIndex);
     const randomPERProviderIdentifier: string = randomPER.providerIdentifier;
     const randomPERProviderDomains: string[] = JSON.parse(randomPER.providerDomains);
     const randomPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(randomPER.domainBlacklist);
@@ -46,7 +43,7 @@ export default class ProviderExtensionService {
       excludedPERProviderDomains.push(failedEmailAddressRecord.emailAddress.providerDomain);
 
       const outdatedPERIdentifier: string = failedEmailAddressRecord.providerIdentifier;
-      const outdatedPER: ProviderExtensionRecord = await this.providerExtensionRepository.findByIdentifier(outdatedPERIdentifier);
+      const outdatedPER: ProviderExtensionRecord = await ProviderExtensionRepository.findByIdentifier(outdatedPERIdentifier);
       const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(outdatedPER.domainBlacklist);
 
       let isOutdatedPERDomainBlacklistModified = false;
