@@ -1,7 +1,7 @@
 import TestingDatabase from '../tests/helpers/database/index.ts';
 
 Deno.test({
-  name: 'database connection',
+  name: 'Database connection via ping method',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.ping();
@@ -10,7 +10,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'database model linking',
+  name: 'Database model linking with ProviderExtensionRecordModel',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseModels();

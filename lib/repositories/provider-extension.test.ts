@@ -6,14 +6,14 @@ import ProviderExtensionRecord from '../../types/provider-extension/provider-ext
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 Deno.test({
-  name: 'provider-extension repository count method',
+  name: 'ProviderExtensionRepository count method with two database entries',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const pERRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const pERCount: number = await pERRepository.count();
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
+    const pERCount: number = await providerExtensionRepository.count();
 
     await testingDatabase.close();
 
@@ -22,13 +22,13 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'provider-extension repository count method with no database entries',
+  name: 'ProviderExtensionRepository count method with no database entries',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
 
-    const pERRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const pERCount: number = await pERRepository.count();
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
+    const pERCount: number = await providerExtensionRepository.count();
 
     await testingDatabase.close();
 
@@ -37,14 +37,14 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'provider-extension repository findByIndex method',
+  name: 'ProviderExtensionRepository findByIndex method with index 0',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const pERRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const foundPER: ProviderExtensionRecord = await pERRepository.findByIndex(0);
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0);
 
     await testingDatabase.close();
 
@@ -53,14 +53,14 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'provider-extension repository findByIdentifier method',
+  name: 'ProviderExtensionRepository findByIdentifier method with identifier \'Provider1Com\'',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
     await testingDatabase.feedTestingPERs();
 
-    const pERRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
-    const foundPER: ProviderExtensionRecord = await pERRepository.findByIdentifier('Provider1Com');
+    const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository(TestingPERModel);
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier('Provider1Com');
 
     await testingDatabase.close();
 
@@ -69,7 +69,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'provider-extension repository updateModified method',
+  name: 'ProviderExtensionRepository updateModified method with added domainBlacklist entry',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.linkDatabaseTestingPERModels();
@@ -82,6 +82,7 @@ Deno.test({
       domain: 'blacklisted-domain4.com',
       providerDomains: [ 'provider1-domain1.com' ]
     };
+
     firstPERDomainBlacklist.push(newFirstPERDomainBlacklistEntry);
     firstPER.domainBlacklist = JSON.stringify(firstPERDomainBlacklist);
 

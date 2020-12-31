@@ -1,4 +1,4 @@
-import { Database as DenoDatabase } from 'https://raw.githubusercontent.com/zepfgeorg/denodb/master/mod.ts'; // todo replace once merged
+import { Database as DenoDatabase } from 'https://deno.land/x/denodb/mod.ts';
 import { mongoUri, mongoDb } from '../config/config.ts';
 import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
 

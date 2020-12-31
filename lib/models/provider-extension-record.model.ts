@@ -1,4 +1,4 @@
-import { Model, DATA_TYPES } from 'https://raw.githubusercontent.com/zepfgeorg/denodb/master/mod.ts'; // todo replace once merged
+import { Model, DATA_TYPES } from 'https://deno.land/x/denodb/mod.ts';
 import { providerExtensionRecordTable } from '../../config/config.ts';
 
 export default class ProviderExtensionRecordModel extends Model {
