@@ -1,20 +1,20 @@
-import TestingDatabase from '../../tests/helpers/database/index.ts';
+import TestingDatabase from '../../tests/helpers/testing-database.ts';
 import ProviderExtensionRepository from './provider-extension.repository.ts';
-import TestingPERModel from '../../tests/helpers/database/models/testing-per.model.ts';
 import { assertEquals, assertArrayIncludes } from 'https://deno.land/std/testing/asserts.ts';
 import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
+import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 Deno.test({
   name: `ProviderExtensionRepository count method with ${testingPERs.length} database entries`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.linkDatabaseTestingPERModels();
+    await testingDatabase.dropLinkDatabasePERModel();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const pERCount: number = await providerExtensionRepository.count(TestingPERModel);
+    const pERCount: number = await providerExtensionRepository.count();
 
     await testingDatabase.close();
 
@@ -26,10 +26,10 @@ Deno.test({
   name: 'ProviderExtensionRepository count method with no database entries',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.linkDatabaseTestingPERModels();
+    await testingDatabase.dropLinkDatabasePERModel();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const pERCount: number = await providerExtensionRepository.count(TestingPERModel);
+    const pERCount: number = await providerExtensionRepository.count();
 
     await testingDatabase.close();
 
@@ -41,11 +41,11 @@ Deno.test({
   name: 'ProviderExtensionRepository findByIndex method with index 0',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.linkDatabaseTestingPERModels();
+    await testingDatabase.dropLinkDatabasePERModel();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0, TestingPERModel);
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0);
 
     await testingDatabase.close();
 
@@ -57,11 +57,11 @@ Deno.test({
   name: `ProviderExtensionRepository findByIdentifier method with identifier '${testingPERs[0].providerIdentifier}'`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.linkDatabaseTestingPERModels();
+    await testingDatabase.dropLinkDatabasePERModel();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier, TestingPERModel);
+    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier);
 
     await testingDatabase.close();
 
@@ -73,10 +73,10 @@ Deno.test({
   name: 'ProviderExtensionRepository updateModified method with added domainBlacklist entry',
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.linkDatabaseTestingPERModels();
+    await testingDatabase.dropLinkDatabasePERModel();
     await testingDatabase.feedTestingPERs();
 
-    const firstPER: ProviderExtensionRecord = await TestingPERModel.first() as ProviderExtensionRecord;
+    const firstPER: ProviderExtensionRecord = await ProviderExtensionRecordModel.first() as ProviderExtensionRecord;
     const firstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(firstPER.domainBlacklist);
 
     firstPERDomainBlacklist.push(newTestingPERDomainBlacklistEntry);
@@ -85,7 +85,7 @@ Deno.test({
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
     await providerExtensionRepository.updateModified(firstPER);
 
-    const updatedFirstPER: ProviderExtensionRecord = await TestingPERModel.first() as ProviderExtensionRecord;
+    const updatedFirstPER: ProviderExtensionRecord = await ProviderExtensionRecordModel.first() as ProviderExtensionRecord;
     const updatedFirstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(updatedFirstPER.domainBlacklist);
 
     await testingDatabase.close();

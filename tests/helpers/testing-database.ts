@@ -1,6 +1,6 @@
-import Database from '../../../lib/database.ts';
-import TestingPERModel from './models/testing-per.model.ts';
-import { testingPERs } from '../../data/testing-per.data.ts';
+import Database from '../../lib/database.ts';
+import ProviderExtensionRecordModel from '../../lib/models/provider-extension-record.model.ts';
+import { testingPERs } from '../data/testing-per.data.ts';
 
 export default class TestingDatabase extends Database {
   constructor() {
@@ -15,14 +15,14 @@ export default class TestingDatabase extends Database {
     await super.linkDatabaseModels();
   }
 
-  public async linkDatabaseTestingPERModels(): Promise<void> {
-    this.mongoDatabase.link([ TestingPERModel ]);
+  public async dropLinkDatabasePERModel(): Promise<void> {
+    this.mongoDatabase.link([ ProviderExtensionRecordModel ]);
     await this.mongoDatabase.sync({ drop: true });
   }
 
   public async feedTestingPERs(): Promise<void> {
     for (const testingPER of testingPERs) {
-      await TestingPERModel.create({
+      await ProviderExtensionRecordModel.create({
         providerIdentifier: testingPER.providerIdentifier,
         providerDomains: testingPER.providerDomains,
         domainBlacklist: testingPER.domainBlacklist

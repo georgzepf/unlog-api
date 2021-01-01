@@ -3,24 +3,18 @@ import ProviderExtensionRecord from '../../types/provider-extension/provider-ext
 import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
 
 export default class ProviderExtensionRepository implements Repository<ProviderExtensionRecord> {
-  public async count(providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel): Promise<number> {
-    return await providerExtensionRecordModel.count() || 0;
+  public async count(): Promise<number> {
+    return await ProviderExtensionRecordModel.count() || 0;
   }
 
-  public async findByIndex(
-    providerExtensionRecordIndex: number,
-    providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel
-  ): Promise<ProviderExtensionRecord> {
-    const providerExtensionRecords: ProviderExtensionRecord[] = await providerExtensionRecordModel.all() as ProviderExtensionRecord[];
+  public async findByIndex(providerExtensionRecordIndex: number): Promise<ProviderExtensionRecord> {
+    const providerExtensionRecords: ProviderExtensionRecord[] = await ProviderExtensionRecordModel.all() as ProviderExtensionRecord[];
     return providerExtensionRecords[providerExtensionRecordIndex];
   }
 
-  public async findByIdentifier(
-    providerExtensionRecordIdentifier: string,
-    providerExtensionRecordModel: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel
-  ): Promise<ProviderExtensionRecord> {
+  public async findByIdentifier(providerExtensionRecordIdentifier: string): Promise<ProviderExtensionRecord> {
     const providerExtensionRecordIdentifierQuery: { providerIdentifier: string } = { providerIdentifier: providerExtensionRecordIdentifier };
-    const unresolvedProviderExtensionRecords: typeof ProviderExtensionRecordModel = providerExtensionRecordModel.where(providerExtensionRecordIdentifierQuery);
+    const unresolvedProviderExtensionRecords: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel.where(providerExtensionRecordIdentifierQuery);
     const [ resolvedProviderExtensionRecord ]: ProviderExtensionRecord[] = await unresolvedProviderExtensionRecords.get() as ProviderExtensionRecord[];
     return resolvedProviderExtensionRecord;
   }
