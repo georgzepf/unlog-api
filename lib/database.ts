@@ -1,4 +1,4 @@
-import { Database as DenoDatabase } from 'https://deno.land/x/denodb/mod.ts';
+import { DenoDatabase } from '../deps.ts';
 import { mongoUri, mongoDb } from '../config/config.ts';
 import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
 

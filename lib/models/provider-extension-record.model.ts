@@ -1,4 +1,4 @@
-import { Model, DATA_TYPES } from 'https://deno.land/x/denodb/mod.ts';
+import { Model, DATA_TYPES } from '../../deps.ts';
 import { providerExtensionRecordTable } from '../../config/config.ts';
 
 export default class ProviderExtensionRecordModel extends Model {

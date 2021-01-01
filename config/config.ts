@@ -1,4 +1,4 @@
-import { config } from 'https://deno.land/x/dotenv/mod.ts';
+import { config } from '../deps.ts';
 import { Routes, RoutePaths } from '../types/routes.interface.ts';
 
 config({ export: true, path: '.env.local' });

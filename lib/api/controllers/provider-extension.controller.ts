@@ -1,6 +1,6 @@
 import BaseController from './base/base.controller.ts';
-import { RouterContext } from 'https://deno.land/x/oak/mod.ts';
 import ProviderExtensionService from '../../services/provider-extension.service.ts';
+import { RouterContext } from '../../../deps.ts';
 import EmailAddressRequestBody from '../../../types/requests/email-address-request-body.interface.ts';
 import EmailAddressRecord from '../../../types/email-address/email-address-record.interface.ts';
 

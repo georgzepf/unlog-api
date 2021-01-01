@@ -1,7 +1,7 @@
-import { Router, RouterContext } from 'https://deno.land/x/oak/mod.ts';
+import { Router, RouterContext } from '../../../deps.ts';
+import ProviderExtensionController from '../controllers/provider-extension.controller.ts';
 import { Routes } from '../../../types/routes.interface.ts';
 import { providerExtensionRoutes } from '../../../config/config.ts';
-import ProviderExtensionController from '../controllers/provider-extension.controller.ts';
 
 export default class ProviderExtensionRouter {
   private readonly router: Router;

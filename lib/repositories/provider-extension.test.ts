@@ -1,7 +1,7 @@
+import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
 import TestingDatabase from '../../tests/helpers/testing-database.ts';
 import ProviderExtensionRepository from './provider-extension.repository.ts';
-import { assertEquals, assertArrayIncludes } from 'https://deno.land/std/testing/asserts.ts';
-import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
+import { assertEquals, assertArrayIncludes } from '../../deps.ts';
 import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';

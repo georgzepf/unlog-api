@@ -1,6 +1,7 @@
 import TestingPERepository from '../../tests/helpers/repositories/testing-pe.repository.ts';
 import ProviderExtensionService from './provider-extension.service.ts';
 import EmailAddressRecord from '../../types/email-address/email-address-record.interface.ts';
+import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
 import {
   testingPERs,
   plainTestingEmailAddressRequestBody,
@@ -8,8 +9,7 @@ import {
   knownFailedTestingEmailAddressRequestBody,
   unknownFailedTestingEmailAddressRequestBody
 } from '../../tests/data/testing-per.data.ts';
-import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
-import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from 'https://deno.land/std/testing/asserts.ts';
+import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from '../../deps.ts';
 import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
 
 Deno.test({
@@ -32,7 +32,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'ProviderExtensionService buildEmailAddressRecord method with blacklisted domain as currentUrl',
+  name: 'ProviderExtensionService buildEmailAddressRecord method with blacklisted domain as currentDomain',
   fn: async function test(): Promise<void> {
     const testingPERepository: TestingPERepository = new TestingPERepository();
     const providerExtensionService: ProviderExtensionService = new ProviderExtensionService();

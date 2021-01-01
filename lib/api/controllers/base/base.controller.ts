@@ -1,4 +1,4 @@
-import { RouterContext } from 'https://deno.land/x/oak/mod.ts';
+import { RouterContext } from '../../../../deps.ts';
 
 export default abstract class BaseController {
   protected send<BodyType>(context: RouterContext, status: number, body: BodyType): void {

@@ -1,6 +1,6 @@
 import Repository from '../../../types/repository.interface.ts';
 import ProviderExtensionRecord from '../../../types/provider-extension/provider-extension-record.interface.ts';
-import { delay } from 'https://deno.land/std/async/delay.ts';
+import { delay } from '../../../deps.ts';
 import { testingPERs } from '../../data/testing-per.data.ts';
 
 export default class TestingPERepository implements Repository<ProviderExtensionRecord> {

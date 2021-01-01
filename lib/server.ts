@@ -1,6 +1,6 @@
-import { Application } from 'https://deno.land/x/oak/mod.ts';
-import { port } from '../config/config.ts';
+import { Application } from '../deps.ts';
 import RootRouter from './api/routes/index.ts';
+import { port } from '../config/config.ts';
 
 export default class Server {
   private readonly app: Application;

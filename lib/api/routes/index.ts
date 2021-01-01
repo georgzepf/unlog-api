@@ -1,4 +1,4 @@
-import { Router } from 'https://deno.land/x/oak/mod.ts';
+import { Router } from '../../../deps.ts';
 import ProviderExtensionRouter from './provider-extension.router.ts';
 
 export default class RootRouter {
