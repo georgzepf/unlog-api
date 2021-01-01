@@ -3,7 +3,7 @@ import RootRouter from './api/routes/index.ts';
 import { port } from '../config/config.ts';
 
 export default class Server {
-  private readonly app: Application;
+  protected readonly app: Application;
   private readonly rootRouter: RootRouter;
 
   constructor() {
@@ -18,7 +18,7 @@ export default class Server {
     this.app.use(this.rootRouter.rootRouter.allowedMethods());
   }
 
-  public async start(): Promise<void> {
-    await this.app.listen({ port });
+  public async start(signal: AbortSignal): Promise<void> {
+    await this.app.listen({ port, signal });
   }
 }

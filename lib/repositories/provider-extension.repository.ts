@@ -13,7 +13,7 @@ export default class ProviderExtensionRepository implements Repository<ProviderE
   }
 
   public async findByIdentifier(providerExtensionRecordIdentifier: string): Promise<ProviderExtensionRecord> {
-    const providerExtensionRecordIdentifierQuery: { providerIdentifier: string } = { providerIdentifier: providerExtensionRecordIdentifier };
+    const providerExtensionRecordIdentifierQuery: { providerIdentifier: string; } = { providerIdentifier: providerExtensionRecordIdentifier };
     const unresolvedProviderExtensionRecords: typeof ProviderExtensionRecordModel = ProviderExtensionRecordModel.where(providerExtensionRecordIdentifierQuery);
     const [ resolvedProviderExtensionRecord ]: ProviderExtensionRecord[] = await unresolvedProviderExtensionRecords.get() as ProviderExtensionRecord[];
     return resolvedProviderExtensionRecord;
