@@ -1,16 +1,16 @@
-import TestingPERepository from '../../tests/helpers/repositories/testing-pe.repository.ts';
-import ProviderExtensionService from './provider-extension.service.ts';
-import EmailAddressRecord from '../../types/email-address/email-address-record.interface.ts';
-import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
+import TestingPERepository from '../../tests/helpers/repositories/testing_pe_repository.ts';
+import ProviderExtensionService from './provider_extension_service.ts';
+import EmailAddressRecord from '../../types/email_address/email_address_record_interface.ts';
+import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
 import {
   testingPERs,
   plainTestingEmailAddressRequestBody,
   blacklistedTestingEmailAddressRequestBody,
   knownFailedTestingEmailAddressRequestBody,
   unknownFailedTestingEmailAddressRequestBody
-} from '../../tests/data/testing-per.data.ts';
+} from '../../tests/testdata/testing_per_testdata.ts';
 import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from '../../deps.ts';
-import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
+import DomainBlacklistEntry from '../../types/provider_extension/domain_blacklist_entry_interface.ts';
 
 Deno.test({
   name: 'ProviderExtensionService buildEmailAddressRecord method with no body parameters',

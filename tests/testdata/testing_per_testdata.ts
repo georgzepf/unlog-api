@@ -1,6 +1,6 @@
-import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
-import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
-import EmailAddressRequestBody from '../../types/requests/email-address-request-body.interface.ts';
+import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
+import DomainBlacklistEntry from '../../types/provider_extension/domain_blacklist_entry_interface.ts';
+import EmailAddressRequestBody from '../../types/requests/email_address_request_body_interface.ts';
 
 export const testingPERs: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'>[] = [
   {

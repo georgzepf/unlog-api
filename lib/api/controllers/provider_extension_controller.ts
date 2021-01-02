@@ -1,8 +1,8 @@
-import BaseController from './base/base.controller.ts';
-import ProviderExtensionService from '../../services/provider-extension.service.ts';
+import BaseController from './base/base_controller.ts';
+import ProviderExtensionService from '../../services/provider_extension_service.ts';
 import { RouterContext } from '../../../deps.ts';
-import EmailAddressRequestBody from '../../../types/requests/email-address-request-body.interface.ts';
-import EmailAddressRecord from '../../../types/email-address/email-address-record.interface.ts';
+import EmailAddressRequestBody from '../../../types/requests/email_address_request_body_interface.ts';
+import EmailAddressRecord from '../../../types/email_address/email_address_record_interface.ts';
 
 export default class ProviderExtensionController extends BaseController {
   private readonly providerExtensionService: ProviderExtensionService;

@@ -1,4 +1,4 @@
-import TestingDatabase from '../tests/helpers/testing-database.ts';
+import TestingDatabase from '../tests/helpers/testing_database.ts';
 
 Deno.test({
   name: 'Database connection via ping method',

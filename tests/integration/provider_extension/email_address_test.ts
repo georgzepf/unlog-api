@@ -1,9 +1,9 @@
 import { providerExtensionRoutes } from '../../../config/config.ts';
-import TestingDatabase from '../../helpers/testing-database.ts';
-import TestingServer from '../../helpers/testing-server.ts';
-import { plainTestingEmailAddressRequestBody } from '../../data/testing-per.data.ts';
+import TestingDatabase from '../../helpers/testing_database.ts';
+import TestingServer from '../../helpers/testing_server.ts';
+import { plainTestingEmailAddressRequestBody } from '../../testdata/testing_per_testdata.ts';
 import { assert, superdeno, IResponse } from '../../../deps.ts';
-import EmailAddressRecord from '../../../types/email-address/email-address-record.interface.ts';
+import EmailAddressRecord from '../../../types/email_address/email_address_record_interface.ts';
 
 Deno.test({
   name: `GET ${providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path} with valid requestBody`,

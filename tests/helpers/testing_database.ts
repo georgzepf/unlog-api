@@ -1,6 +1,6 @@
 import Database from '../../lib/database.ts';
-import ProviderExtensionRecordModel from '../../lib/models/provider-extension-record.model.ts';
-import { testingPERs } from '../data/testing-per.data.ts';
+import ProviderExtensionRecordModel from '../../lib/models/provider_extension_record_model.ts';
+import { testingPERs } from '../testdata/testing_per_testdata.ts';
 
 export default class TestingDatabase extends Database {
   constructor() {

@@ -1,11 +1,11 @@
-import ProviderDomainRecord from '../../types/provider-extension/provider-domain-record.interface.ts';
-import ProviderExtensionRepository from '../repositories/provider-extension.repository.ts';
-import Repository from '../../types/repository.interface.ts';
-import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
-import EmailAddressRequestBody from '../../types/requests/email-address-request-body.interface.ts';
-import EmailAddressRecord from '../../types/email-address/email-address-record.interface.ts';
-import EmailAddress from '../../types/email-address/email-address.interface.ts';
-import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
+import ProviderDomainRecord from '../../types/provider_extension/provider_domain_record_interface.ts';
+import ProviderExtensionRepository from '../repositories/provider_extension_repository.ts';
+import Repository from '../../types/repository_interface.ts';
+import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
+import EmailAddressRequestBody from '../../types/requests/email_address_request_body_interface.ts';
+import EmailAddressRecord from '../../types/email_address/email_address_record_interface.ts';
+import EmailAddress from '../../types/email_address/email_address_interface.ts';
+import DomainBlacklistEntry from '../../types/provider_extension/domain_blacklist_entry_interface.ts';
 
 export default class ProviderExtensionService {
   private providerDomainRecord?: ProviderDomainRecord;

@@ -1,5 +1,5 @@
 import { config } from '../deps.ts';
-import { Routes, RoutePaths } from '../types/routes.interface.ts';
+import { Routes, RoutePaths } from '../types/routes_interface.ts';
 
 config({ export: true, path: '.env.local' });
 

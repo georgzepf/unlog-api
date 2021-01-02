@@ -1,10 +1,10 @@
-import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/data/testing-per.data.ts';
-import TestingDatabase from '../../tests/helpers/testing-database.ts';
-import ProviderExtensionRepository from './provider-extension.repository.ts';
+import { testingPERs, newTestingPERDomainBlacklistEntry } from '../../tests/testdata/testing_per_testdata.ts';
+import TestingDatabase from '../../tests/helpers/testing_database.ts';
+import ProviderExtensionRepository from './provider_extension_repository.ts';
 import { assertEquals, assertArrayIncludes } from '../../deps.ts';
-import ProviderExtensionRecord from '../../types/provider-extension/provider-extension-record.interface.ts';
-import ProviderExtensionRecordModel from '../models/provider-extension-record.model.ts';
-import DomainBlacklistEntry from '../../types/provider-extension/domain-blacklist-entry.interface.ts';
+import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
+import ProviderExtensionRecordModel from '../models/provider_extension_record_model.ts';
+import DomainBlacklistEntry from '../../types/provider_extension/domain_blacklist_entry_interface.ts';
 
 Deno.test({
   name: `ProviderExtensionRepository count method with ${testingPERs.length} database entries`,

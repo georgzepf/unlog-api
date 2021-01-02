@@ -1,7 +1,7 @@
-import Repository from '../../../types/repository.interface.ts';
-import ProviderExtensionRecord from '../../../types/provider-extension/provider-extension-record.interface.ts';
+import Repository from '../../../types/repository_interface.ts';
+import ProviderExtensionRecord from '../../../types/provider_extension/provider_extension_record_interface.ts';
 import { delay } from '../../../deps.ts';
-import { testingPERs } from '../../data/testing-per.data.ts';
+import { testingPERs } from '../../testdata/testing_per_testdata.ts';
 
 export default class TestingPERepository implements Repository<ProviderExtensionRecord> {
   public async count(): Promise<number> {

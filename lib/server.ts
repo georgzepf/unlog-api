@@ -1,5 +1,5 @@
 import { Application } from '../deps.ts';
-import RootRouter from './api/routes/index.ts';
+import RootRouter from './api/routes/root_router.ts';
 import { serverPort } from '../config/config.ts';
 
 export default class Server {

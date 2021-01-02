@@ -1,6 +1,6 @@
 import { DenoDatabase } from '../deps.ts';
 import { mongodbHost, mongodbPort, mongodbDatabase } from '../config/config.ts';
-import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
+import ProviderExtensionRecordModel from './models/provider_extension_record_model.ts';
 
 export default class Database {
   protected readonly mongodbDatabase: DenoDatabase;
