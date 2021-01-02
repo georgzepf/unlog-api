@@ -1,0 +1,44 @@
+name: ci
+
+on: [ push, pull_request ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    services:
+      mongodb:
+        image: mongo
+        ports:
+          - 27017/tcp
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v2
+
+      - name: Install deno
+        uses: denolib/setup-deno@master
+
+      - name: Cache dependencies
+        run: deno cache deps.ts
+
+      - name: Check linting
+        run: deno lint --unstable
+
+      - name: Run unit tests
+        run: deno test --allow-read --allow-env --allow-net lib/
+        env:
+          MONGODB_HOST: 127.0.0.1
+          MONGODB_PORT: ${{ job.services.mongodb.ports[27017] }}
+          MONGODB_DATABASE: unlog
+          MONGODB_PER_COLLECTION: provider_extension_records_testing
+
+      - name: Run integration tests
+        run: deno test --allow-read --allow-env --allow-net tests/integration/
+        env:
+          SERVER_PORT: 2021
+          MONGODB_HOST: 127.0.0.1
+          MONGODB_PORT: ${{ job.services.mongodb.ports[27017] }}
+          MONGODB_DATABASE: unlog
+          MONGODB_PER_COLLECTION: provider_extension_records_testing
