@@ -1,8 +1,8 @@
 import { Model, DATA_TYPES } from '../../deps.ts';
-import { providerExtensionRecordTable } from '../../config/config.ts';
+import { mongodbPERCollection } from '../../config/config.ts';
 
 export default class ProviderExtensionRecordModel extends Model {
-  static table = providerExtensionRecordTable;
+  static table = mongodbPERCollection;
   static timestamps = true;
 
   static fields = {

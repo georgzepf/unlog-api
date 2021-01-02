@@ -1,7 +1,6 @@
 import { providerExtensionRoutes } from '../../../config/config.ts';
 import TestingDatabase from '../../helpers/testing-database.ts';
 import TestingServer from '../../helpers/testing-server.ts';
-import { Routes } from '../../../types/routes.interface.ts';
 import { plainTestingEmailAddressRequestBody } from '../../data/testing-per.data.ts';
 import { assert, superdeno, IResponse } from '../../../deps.ts';
 import EmailAddressRecord from '../../../types/email-address/email-address-record.interface.ts';
@@ -19,10 +18,9 @@ Deno.test({
     ): Promise<void> => {
       const protocol: string = secure ? 'https' : 'http';
       const host: string = hostname || '127.0.0.1';
-      const { path: providerExtensionPath, subRoutes: { EMAIL_ADDRESS: emailAddress } }: Routes = providerExtensionRoutes;
 
       await superdeno(`${protocol}://${host}:${port}`)
-        .get(providerExtensionPath + emailAddress?.path)
+        .get(providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path)
         .send(JSON.stringify(plainTestingEmailAddressRequestBody))
         .expect(200)
         .expect((response: IResponse): void => {
@@ -56,10 +54,9 @@ Deno.test({
     ): Promise<void> => {
       const protocol: string = secure ? 'https' : 'http';
       const host: string = hostname || '127.0.0.1';
-      const { path: providerExtensionPath, subRoutes: { EMAIL_ADDRESS: emailAddress } }: Routes = providerExtensionRoutes;
 
       await superdeno(`${protocol}://${host}:${port}`)
-        .get(providerExtensionPath + emailAddress?.path)
+        .get(providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path)
         .send(JSON.stringify({}))
         .expect(500);
 

@@ -1,6 +1,6 @@
 import { Application } from '../deps.ts';
 import RootRouter from './api/routes/index.ts';
-import { port } from '../config/config.ts';
+import { serverPort } from '../config/config.ts';
 
 export default class Server {
   protected readonly app: Application;
@@ -18,7 +18,7 @@ export default class Server {
     this.app.use(this.rootRouter.rootRouter.allowedMethods());
   }
 
-  public async start(signal: AbortSignal): Promise<void> {
-    await this.app.listen({ port, signal });
+  public async start(abortSignal?: AbortSignal): Promise<void> {
+    await this.app.listen({ port: serverPort, signal: abortSignal });
   }
 }

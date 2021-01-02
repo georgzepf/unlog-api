@@ -8,7 +8,7 @@ export default class TestingDatabase extends Database {
   }
 
   public async ping(): Promise<void> {
-    await this.mongoDatabase.ping();
+    await this.mongodbDatabase.ping();
   }
 
   public async linkDatabaseModels(): Promise<void> {
@@ -16,8 +16,8 @@ export default class TestingDatabase extends Database {
   }
 
   public async dropLinkDatabasePERModel(): Promise<void> {
-    this.mongoDatabase.link([ ProviderExtensionRecordModel ]);
-    await this.mongoDatabase.sync({ drop: true });
+    this.mongodbDatabase.link([ ProviderExtensionRecordModel ]);
+    await this.mongodbDatabase.sync({ drop: true });
   }
 
   public async feedTestingPERs(): Promise<void> {
@@ -31,6 +31,6 @@ export default class TestingDatabase extends Database {
   }
 
   public async close(): Promise<void> {
-    await this.mongoDatabase.close();
+    await this.mongodbDatabase.close();
   }
 }

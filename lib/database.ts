@@ -1,19 +1,19 @@
 import { DenoDatabase } from '../deps.ts';
-import { mongoUri, mongoDb } from '../config/config.ts';
+import { mongodbHost, mongodbPort, mongodbDatabase } from '../config/config.ts';
 import ProviderExtensionRecordModel from './models/provider-extension-record.model.ts';
 
 export default class Database {
-  protected readonly mongoDatabase: DenoDatabase;
+  protected readonly mongodbDatabase: DenoDatabase;
 
   constructor() {
-    this.mongoDatabase = new DenoDatabase('mongo', {
-      uri: mongoUri,
-      database: mongoDb
+    this.mongodbDatabase = new DenoDatabase('mongo', {
+      uri: `mongodb://${mongodbHost}:${mongodbPort}`,
+      database: mongodbDatabase
     });
   }
 
   public async linkDatabaseModels(): Promise<void> {
-    this.mongoDatabase.link([ ProviderExtensionRecordModel ]);
-    await this.mongoDatabase.sync();
+    this.mongodbDatabase.link([ ProviderExtensionRecordModel ]);
+    await this.mongodbDatabase.sync();
   }
 }

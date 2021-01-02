@@ -36,7 +36,6 @@ export default class ProviderExtensionService {
     failedEmailAddressRecords: EmailAddressRecord[],
     customProviderExtensionRepository?: CustomProviderExtensionRepositoryType
   ): Promise<void> {
-    // ProviderExtensionRecord -> PER
     const pERCount: number = customProviderExtensionRepository ?
       await customProviderExtensionRepository.count() :
       await this.providerExtensionRepository.count();

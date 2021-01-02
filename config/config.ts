@@ -3,11 +3,12 @@ import { Routes, RoutePaths } from '../types/routes.interface.ts';
 
 config({ export: true, path: '.env.local' });
 
-export const port: number = parseInt(Deno.env.get('PORT')!);
-export const mongoUri: string = Deno.env.get('MONGO_URI')!;
-export const mongoDb: string = Deno.env.get('MONGO_DB')!;
+export const serverPort: number = parseInt(Deno.env.get('SERVER_PORT')!);
 
-export const providerExtensionRecordTable: string = Deno.env.get('MONGO_PER_TABLE') || 'provider_extension_records';
+export const mongodbHost: string = Deno.env.get('MONGODB_HOST')!;
+export const mongodbPort: number = parseInt(Deno.env.get('MONGODB_PORT')!);
+export const mongodbDatabase: string = Deno.env.get('MONGODB_DATABASE')!;
+export const mongodbPERCollection: string = Deno.env.get('MONGODB_PER_COLLECTION')!;
 
 export const providerExtensionRoutes: Routes = {
   path: RoutePaths.PROVIDER_EXTENSION,
