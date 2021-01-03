@@ -56,12 +56,14 @@ export default class ProviderExtensionService {
     for (const failedEmailAddressRecord of failedEmailAddressRecords) {
       excludedPERProviderDomains.push(failedEmailAddressRecord.emailAddress.providerDomain);
 
+      /** DomainBlacklist auto-build implementation: */
       const outdatedPERIdentifier: string = failedEmailAddressRecord.providerIdentifier;
       const outdatedPER: ProviderExtensionRecord = customProviderExtensionRepository ?
         await customProviderExtensionRepository.findByIdentifier(outdatedPERIdentifier) :
         await this.providerExtensionRepository.findByIdentifier(outdatedPERIdentifier);
       const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(outdatedPER.domainBlacklist);
 
+      /** Complement an already existing blacklist entry. */
       let isOutdatedPERDomainBlacklistModified = false;
       outdatedPERDomainBlacklist.forEach((outdatedPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
         if (outdatedPERDomainBlacklistEntry.domain === currentDomain) {
@@ -70,6 +72,7 @@ export default class ProviderExtensionService {
         }
       });
 
+      /** Create a new blacklist entry from the failed EmailAddressRecord and the current domain. */
       if (!isOutdatedPERDomainBlacklistModified) {
         const newOutdatedPERDomainBlacklistEntry: DomainBlacklistEntry = {
           domain: currentDomain,
@@ -79,6 +82,7 @@ export default class ProviderExtensionService {
         isOutdatedPERDomainBlacklistModified = true;
       }
 
+      /** Update the corresponding ProviderExtensionRecord. */
       if (isOutdatedPERDomainBlacklistModified) {
         outdatedPER.domainBlacklist = JSON.stringify(outdatedPERDomainBlacklist);
         customProviderExtensionRepository ?
