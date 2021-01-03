@@ -1,7 +1,7 @@
-import { Router, RouterContext } from '../../../deps.ts';
-import ProviderExtensionController from '../controllers/provider_extension_controller.ts';
-import { Routes } from '../../../types/routes_interface.ts';
-import { providerExtensionRoutes } from '../../../config/config.ts';
+import { Router, RouterContext } from "../../../deps.ts";
+import ProviderExtensionController from "../controllers/provider_extension_controller.ts";
+import { Routes } from "../../../types/routes_interface.ts";
+import { providerExtensionRoutes } from "../../../config/config.ts";
 
 export default class ProviderExtensionRouter {
   private readonly router: Router;

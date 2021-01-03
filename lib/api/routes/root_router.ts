@@ -1,5 +1,5 @@
-import { Router } from '../../../deps.ts';
-import ProviderExtensionRouter from './provider_extension_router.ts';
+import { Router } from "../../../deps.ts";
+import ProviderExtensionRouter from "./provider_extension_router.ts";
 
 export default class RootRouter {
   private readonly router: Router;

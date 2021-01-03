@@ -1,19 +1,19 @@
-import TestingPERepository from '../../tests/helpers/repositories/testing_pe_repository.ts';
-import ProviderExtensionService from './provider_extension_service.ts';
-import EmailAddressRecord from '../../types/email_address/email_address_record_interface.ts';
-import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
+import TestingPERepository from "../../tests/helpers/repositories/testing_pe_repository.ts";
+import ProviderExtensionService from "./provider_extension_service.ts";
+import EmailAddressRecord from "../../types/email_address/email_address_record_interface.ts";
+import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
 import {
   testingPERs,
   plainTestingEmailAddressRequestBody,
   blacklistedTestingEmailAddressRequestBody,
   knownFailedTestingEmailAddressRequestBody,
   unknownFailedTestingEmailAddressRequestBody
-} from '../../tests/testdata/testing_per_testdata.ts';
-import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from '../../deps.ts';
-import DomainBlacklistEntry from '../../types/provider_extension/domain_blacklist_entry_interface.ts';
+} from "../../tests/testdata/testing_per_testdata.ts";
+import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from "../../deps.ts";
+import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";
 
 Deno.test({
-  name: 'ProviderExtensionService buildEmailAddressRecord method with no body parameters',
+  name: "ProviderExtensionService buildEmailAddressRecord method with no body parameters",
   fn: async (): Promise<void> => {
     const testingPERepository: TestingPERepository = new TestingPERepository();
     const providerExtensionService: ProviderExtensionService = new ProviderExtensionService();
@@ -21,18 +21,18 @@ Deno.test({
     const builtEmailAddressRecord: EmailAddressRecord =
       await providerExtensionService.buildEmailAddressRecord(plainTestingEmailAddressRequestBody, testingPERepository);
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'> =
+    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
     const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
 
     assert(associatedTestingPER);
-    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp('^[a-z0-9]{1,13}$'));
+    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
     assertArrayIncludes(associatedTestingPERProviderDomains, [ builtEmailAddressRecord.emailAddress.providerDomain ]);
   }
 });
 
 Deno.test({
-  name: 'ProviderExtensionService buildEmailAddressRecord method with blacklisted domain as currentDomain',
+  name: "ProviderExtensionService buildEmailAddressRecord method with blacklisted domain as currentDomain",
   fn: async function test(): Promise<void> {
     const testingPERepository: TestingPERepository = new TestingPERepository();
     const providerExtensionService: ProviderExtensionService = new ProviderExtensionService();
@@ -45,18 +45,18 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'> =
+    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
     const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
 
     assert(associatedTestingPER);
-    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp('^[a-z0-9]{1,13}$'));
+    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
     assertEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[3]);
   }
 });
 
 Deno.test({
-  name: 'ProviderExtensionService buildEmailAddressRecord method with known failedEmailAddressRecord domain',
+  name: "ProviderExtensionService buildEmailAddressRecord method with known failedEmailAddressRecord domain",
   fn: async function test(): Promise<void> {
     const testingPERepository: TestingPERepository = new TestingPERepository();
     const providerExtensionService: ProviderExtensionService = new ProviderExtensionService();
@@ -69,13 +69,13 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'> =
+    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
     const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
     const associatedTestingPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(associatedTestingPER.domainBlacklist);
 
     assert(associatedTestingPER);
-    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp('^[a-z0-9]{1,13}$'));
+    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
     assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[3]);
 
     assertArrayIncludes(associatedTestingPERDomainBlacklist[1].providerDomains, [ associatedTestingPERProviderDomains[3] ]);
@@ -83,7 +83,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'ProviderExtensionService buildEmailAddressRecord method with unknown failedEmailAddressRecord domain',
+  name: "ProviderExtensionService buildEmailAddressRecord method with unknown failedEmailAddressRecord domain",
   fn: async function test(): Promise<void> {
     const testingPERepository: TestingPERepository = new TestingPERepository();
     const providerExtensionService: ProviderExtensionService = new ProviderExtensionService();
@@ -96,13 +96,13 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, 'providerIdentifier' | 'providerDomains' | 'domainBlacklist'> =
+    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
     const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
     const associatedTestingPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(associatedTestingPER.domainBlacklist);
 
     assert(associatedTestingPER);
-    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp('^[a-z0-9]{1,13}$'));
+    assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
     assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[5]);
 
     assertEquals(associatedTestingPERDomainBlacklist[2].domain, unknownFailedTestingEmailAddressRequestBody.data.currentDomain);

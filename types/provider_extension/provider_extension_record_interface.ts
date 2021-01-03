@@ -1,4 +1,4 @@
-import ProviderExtensionRecordModel from '../../lib/models/provider_extension_record_model.ts';
+import ProviderExtensionRecordModel from "../../lib/models/provider_extension_record_model.ts";
 
 export default interface ProviderExtensionRecord extends ProviderExtensionRecordModel {
   readonly _id: number;

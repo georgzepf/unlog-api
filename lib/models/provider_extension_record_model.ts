@@ -1,5 +1,5 @@
-import { Model, DATA_TYPES } from '../../deps.ts';
-import { mongodbPERCollection } from '../../config/config.ts';
+import { Model, DATA_TYPES } from "../../deps.ts";
+import { mongodbPERCollection } from "../../config/config.ts";
 
 export default class ProviderExtensionRecordModel extends Model {
   static table = mongodbPERCollection;

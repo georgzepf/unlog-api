@@ -1,4 +1,4 @@
-import EmailAddress from './email_address_interface.ts';
+import EmailAddress from "./email_address_interface.ts";
 
 export default interface EmailAddressRecord {
   readonly providerIdentifier: string;

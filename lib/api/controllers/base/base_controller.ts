@@ -1,4 +1,4 @@
-import { RouterContext } from '../../../../deps.ts';
+import { RouterContext } from "../../../../deps.ts";
 
 export default abstract class BaseController {
   protected send<BodyType>(context: RouterContext, status: number, body: BodyType): void {

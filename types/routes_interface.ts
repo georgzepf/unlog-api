@@ -1,6 +1,6 @@
 export enum RoutePaths {
-  PROVIDER_EXTENSION = '/provider-extension',
-  EMAIL_ADDRESS = '/email-address'
+  PROVIDER_EXTENSION = "/provider-extension",
+  EMAIL_ADDRESS = "/email-address"
 }
 
 export interface Routes {

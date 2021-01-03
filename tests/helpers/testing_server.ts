@@ -1,5 +1,5 @@
-import Server from '../../lib/server.ts';
-import { Application } from '../../deps.ts';
+import Server from "../../lib/server.ts";
+import { Application } from "../../deps.ts";
 
 export default class TestingServer extends Server {
   private readonly abortController: AbortController;

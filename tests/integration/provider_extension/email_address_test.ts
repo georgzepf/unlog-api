@@ -1,9 +1,9 @@
-import { providerExtensionRoutes } from '../../../config/config.ts';
-import TestingDatabase from '../../helpers/testing_database.ts';
-import TestingServer from '../../helpers/testing_server.ts';
-import { plainTestingEmailAddressRequestBody } from '../../testdata/testing_per_testdata.ts';
-import { assert, superdeno, IResponse } from '../../../deps.ts';
-import EmailAddressRecord from '../../../types/email_address/email_address_record_interface.ts';
+import { providerExtensionRoutes } from "../../../config/config.ts";
+import TestingDatabase from "../../helpers/testing_database.ts";
+import TestingServer from "../../helpers/testing_server.ts";
+import { plainTestingEmailAddressRequestBody } from "../../testdata/testing_per_testdata.ts";
+import { assert, superdeno, IResponse } from "../../../deps.ts";
+import EmailAddressRecord from "../../../types/email_address/email_address_record_interface.ts";
 
 Deno.test({
   name: `GET ${providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path} with valid requestBody`,
@@ -13,11 +13,11 @@ Deno.test({
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();
-    testingServer.server.addEventListener('listen', async (
+    testingServer.server.addEventListener("listen", async (
       { hostname, port, secure }: { hostname?: string; port: number; secure: boolean; }
     ): Promise<void> => {
-      const protocol: string = secure ? 'https' : 'http';
-      const host: string = hostname || '127.0.0.1';
+      const protocol: string = secure ? "https" : "http";
+      const host: string = hostname || "127.0.0.1";
 
       await superdeno(`${protocol}://${host}:${port}`)
         .get(providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path)
@@ -49,11 +49,11 @@ Deno.test({
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();
-    testingServer.server.addEventListener('listen', async (
+    testingServer.server.addEventListener("listen", async (
       { hostname, port, secure }: { hostname?: string; port: number; secure: boolean; }
     ): Promise<void> => {
-      const protocol: string = secure ? 'https' : 'http';
-      const host: string = hostname || '127.0.0.1';
+      const protocol: string = secure ? "https" : "http";
+      const host: string = hostname || "127.0.0.1";
 
       await superdeno(`${protocol}://${host}:${port}`)
         .get(providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path)

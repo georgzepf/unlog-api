@@ -1,6 +1,6 @@
-import Repository from '../../types/repository_interface.ts';
-import ProviderExtensionRecord from '../../types/provider_extension/provider_extension_record_interface.ts';
-import ProviderExtensionRecordModel from '../models/provider_extension_record_model.ts';
+import Repository from "../../types/repository_interface.ts";
+import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
+import ProviderExtensionRecordModel from "../models/provider_extension_record_model.ts";
 
 export default class ProviderExtensionRepository implements Repository<ProviderExtensionRecord> {
   public async count(): Promise<number> {

@@ -1,5 +1,5 @@
-import Database from './lib/database.ts';
-import Server from './lib/server.ts';
+import Database from "./lib/database.ts";
+import Server from "./lib/server.ts";
 
 const database: Database = new Database();
 await database.linkDatabaseModels();
