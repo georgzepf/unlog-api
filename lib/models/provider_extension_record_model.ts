@@ -1,4 +1,4 @@
-import { Model, DATA_TYPES } from "../../deps.ts";
+import { DATA_TYPES, Model } from "../../deps.ts";
 import { mongodbPERCollection } from "../../config/config.ts";
 
 export default class ProviderExtensionRecordModel extends Model {

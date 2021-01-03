@@ -1,7 +1,7 @@
-import { testingPERs, newTestingPERDomainBlacklistEntry } from "../../tests/testdata/testing_per_testdata.ts";
+import { newTestingPERDomainBlacklistEntry, testingPERs } from "../../tests/testdata/testing_per_testdata.ts";
 import TestingDatabase from "../../tests/helpers/testing_database.ts";
 import ProviderExtensionRepository from "./provider_extension_repository.ts";
-import { assertEquals, assertArrayIncludes } from "../../deps.ts";
+import { assertArrayIncludes, assertEquals } from "../../deps.ts";
 import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
 import ProviderExtensionRecordModel from "../models/provider_extension_record_model.ts";
 import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";

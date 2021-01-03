@@ -2,7 +2,7 @@ import { providerExtensionRoutes } from "../../../config/config.ts";
 import TestingDatabase from "../../helpers/testing_database.ts";
 import TestingServer from "../../helpers/testing_server.ts";
 import { plainTestingEmailAddressRequestBody } from "../../testdata/testing_per_testdata.ts";
-import { assert, superdeno, IResponse } from "../../../deps.ts";
+import { assert, IResponse, superdeno } from "../../../deps.ts";
 import EmailAddressRecord from "../../../types/email_address/email_address_record_interface.ts";
 
 Deno.test({

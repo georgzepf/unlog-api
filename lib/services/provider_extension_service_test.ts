@@ -3,13 +3,13 @@ import ProviderExtensionService from "./provider_extension_service.ts";
 import EmailAddressRecord from "../../types/email_address/email_address_record_interface.ts";
 import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
 import {
-  testingPERs,
-  plainTestingEmailAddressRequestBody,
   blacklistedTestingEmailAddressRequestBody,
   knownFailedTestingEmailAddressRequestBody,
+  plainTestingEmailAddressRequestBody,
+  testingPERs,
   unknownFailedTestingEmailAddressRequestBody
 } from "../../tests/testdata/testing_per_testdata.ts";
-import { assert, assertEquals, assertNotEquals, assertArrayIncludes, assertMatch } from "../../deps.ts";
+import { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "../../deps.ts";
 import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";
 
 Deno.test({
