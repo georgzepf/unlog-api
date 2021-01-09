@@ -1,4 +1,6 @@
 import Database from "../../lib/database.ts";
+import { ListDatabaseInfo } from "../../deps.ts";
+import { mongodbDatabase } from "../../config/config.ts";
 import ProviderExtensionRecordModel from "../../lib/models/provider_extension_record_model.ts";
 import { testingPERs } from "../testdata/testing_per_testdata.ts";
 
@@ -7,22 +9,19 @@ export default class TestingDatabase extends Database {
     super();
   }
 
-  public async ping(): Promise<void> {
-    await this.mongodbDatabase.ping();
+  public async ping(): Promise<boolean> {
+    const mongodbDatabases: ListDatabaseInfo[] = await this.mongodbClient.listDatabases();
+    return mongodbDatabases.map(mongodbDatabase => mongodbDatabase.name).includes(mongodbDatabase);
   }
 
-  public async linkDatabaseModels(): Promise<void> {
-    await super.linkDatabaseModels();
-  }
-
-  public async dropLinkDatabasePERModel(): Promise<void> {
-    this.mongodbDatabase.link([ ProviderExtensionRecordModel ]);
-    await this.mongodbDatabase.sync({ drop: true });
+  public async configureAndDropDatabaseModels(): Promise<void> {
+    super.configureDatabaseModels();
+    await ProviderExtensionRecordModel.mongodbPERCollection.deleteMany({});
   }
 
   public async feedTestingPERs(): Promise<void> {
     for (const testingPER of testingPERs) {
-      await ProviderExtensionRecordModel.create({
+      await ProviderExtensionRecordModel.mongodbPERCollection.insertOne({
         providerIdentifier: testingPER.providerIdentifier,
         providerDomains: testingPER.providerDomains,
         domainBlacklist: testingPER.domainBlacklist
@@ -30,7 +29,7 @@ export default class TestingDatabase extends Database {
     }
   }
 
-  public async close(): Promise<void> {
-    await this.mongodbDatabase.close();
+  public close(): void {
+    this.mongodbClient.close();
   }
 }

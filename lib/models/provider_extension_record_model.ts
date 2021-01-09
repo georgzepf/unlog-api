@@ -1,18 +1,14 @@
-import { DATA_TYPES, Model } from "../../deps.ts";
+import { MongodbCollection, MongodbDatabase } from "../../deps.ts";
+import ProviderExtensionRecordSchema from "../schemas/provider_extension_record_schema.ts";
 import { mongodbPERCollection } from "../../config/config.ts";
 
-export default class ProviderExtensionRecordModel extends Model {
-  static table = mongodbPERCollection;
-  static timestamps = true;
+export default class ProviderExtensionRecordModel {
+  private static mongodbDatabase: MongodbDatabase;
 
-  static fields = {
-    _id: { primaryKey: true },
-    providerIdentifier: DATA_TYPES.STRING,
-    providerDomains: DATA_TYPES.JSON,
-    domainBlacklist: DATA_TYPES.JSON
-  };
+  public static mongodbPERCollection: MongodbCollection<ProviderExtensionRecordSchema>;
 
-  static defaults = {
-    domainBlacklist: JSON.stringify([])
-  };
+  public static linkDatabase(mongodbDatabase: MongodbDatabase): void {
+    this.mongodbDatabase = mongodbDatabase;
+    this.mongodbPERCollection = this.mongodbDatabase.collection<ProviderExtensionRecordSchema>(mongodbPERCollection);
+  }
 }

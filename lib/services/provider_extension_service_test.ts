@@ -1,7 +1,8 @@
 import TestingPERepository from "../../tests/helpers/repositories/testing_pe_repository.ts";
 import ProviderExtensionService from "./provider_extension_service.ts";
 import EmailAddressRecord from "../../types/email_address/email_address_record_interface.ts";
-import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
+import ProviderExtensionRecordSchema from "../schemas/provider_extension_record_schema.ts";
+import { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "../../deps.ts";
 import {
   blacklistedTestingEmailAddressRequestBody,
   knownFailedTestingEmailAddressRequestBody,
@@ -9,8 +10,6 @@ import {
   testingPERs,
   unknownFailedTestingEmailAddressRequestBody
 } from "../../tests/testdata/testing_per_testdata.ts";
-import { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "../../deps.ts";
-import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";
 
 Deno.test({
   name: "ProviderExtensionService buildEmailAddressRecord method with no body parameters",
@@ -21,13 +20,12 @@ Deno.test({
     const builtEmailAddressRecord: EmailAddressRecord =
       await providerExtensionService.buildEmailAddressRecord(plainTestingEmailAddressRequestBody, testingPERepository);
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
+    const associatedTestingPER: Pick<ProviderExtensionRecordSchema, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
-    const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
 
     assert(associatedTestingPER);
     assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
-    assertArrayIncludes(associatedTestingPERProviderDomains, [ builtEmailAddressRecord.emailAddress.providerDomain ]);
+    assertArrayIncludes(associatedTestingPER.providerDomains, [ builtEmailAddressRecord.emailAddress.providerDomain ]);
   }
 });
 
@@ -45,13 +43,12 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
+    const associatedTestingPER: Pick<ProviderExtensionRecordSchema, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
-    const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
 
     assert(associatedTestingPER);
     assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
-    assertEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[3]);
+    assertEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPER.providerDomains[3]);
   }
 });
 
@@ -69,16 +66,14 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
+    const associatedTestingPER: Pick<ProviderExtensionRecordSchema, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
-    const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
-    const associatedTestingPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(associatedTestingPER.domainBlacklist);
 
     assert(associatedTestingPER);
     assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
-    assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[3]);
+    assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPER.providerDomains[3]);
 
-    assertArrayIncludes(associatedTestingPERDomainBlacklist[1].providerDomains, [ associatedTestingPERProviderDomains[3] ]);
+    assertArrayIncludes(associatedTestingPER.domainBlacklist[1].providerDomains, [ associatedTestingPER.providerDomains[3] ]);
   }
 });
 
@@ -96,16 +91,14 @@ Deno.test({
       return;
     }
 
-    const associatedTestingPER: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
+    const associatedTestingPER: Pick<ProviderExtensionRecordSchema, "providerIdentifier" | "providerDomains" | "domainBlacklist"> =
       testingPERs.filter(testingPER => testingPER.providerIdentifier === builtEmailAddressRecord.providerIdentifier)[0];
-    const associatedTestingPERProviderDomains: string[] = JSON.parse(associatedTestingPER.providerDomains);
-    const associatedTestingPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(associatedTestingPER.domainBlacklist);
 
     assert(associatedTestingPER);
     assertMatch(builtEmailAddressRecord.emailAddress.identifier, new RegExp("^[a-z0-9]{1,13}$"));
-    assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPERProviderDomains[5]);
+    assertNotEquals(builtEmailAddressRecord.emailAddress.providerDomain, associatedTestingPER.providerDomains[5]);
 
-    assertEquals(associatedTestingPERDomainBlacklist[2].domain, unknownFailedTestingEmailAddressRequestBody.data.currentDomain);
-    assertArrayIncludes(associatedTestingPERDomainBlacklist[2].providerDomains, [ associatedTestingPERProviderDomains[5] ]);
+    assertEquals(associatedTestingPER.domainBlacklist[2].domain, unknownFailedTestingEmailAddressRequestBody.data.currentDomain);
+    assertArrayIncludes(associatedTestingPER.domainBlacklist[2].providerDomains, [ associatedTestingPER.providerDomains[5] ]);
   }
 });

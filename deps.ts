@@ -1,5 +1,8 @@
-export { DATA_TYPES, Database as DenoDatabase, Model } from "https://deno.land/x/denodb@v1.0.19/mod.ts";
 export { config } from "https://deno.land/x/dotenv@v2.0.0/mod.ts";
+export { MongoClient as MongodbClient } from "https://deno.land/x/mongo@v0.20.1/mod.ts";
+export { Collection as MongodbCollection } from "https://deno.land/x/mongo@v0.20.1/src/collection/mod.ts";
+export { Database as MongodbDatabase } from "https://deno.land/x/mongo@v0.20.1/src/database.ts";
+export type { ListDatabaseInfo } from "https://deno.land/x/mongo@v0.20.1/src/types.ts";
 export { Application, Router } from "https://deno.land/x/oak@v6.4.1/mod.ts";
 export type { RouterContext } from "https://deno.land/x/oak@v6.4.1/mod.ts";
 export { delay } from "https://deno.land/std@0.83.0/async/delay.ts";

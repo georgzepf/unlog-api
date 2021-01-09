@@ -1,22 +1,23 @@
-import { newTestingPERDomainBlacklistEntry, testingPERs } from "../../tests/testdata/testing_per_testdata.ts";
 import TestingDatabase from "../../tests/helpers/testing_database.ts";
 import ProviderExtensionRepository from "./provider_extension_repository.ts";
-import { assertArrayIncludes, assertEquals } from "../../deps.ts";
-import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
+import ProviderExtensionRecordSchema from "../schemas/provider_extension_record_schema.ts";
 import ProviderExtensionRecordModel from "../models/provider_extension_record_model.ts";
 import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";
+import { newTestingPERDomainBlacklistEntry, testingPERs } from "../../tests/testdata/testing_per_testdata.ts";
+import { assertArrayIncludes, assertEquals } from "../../deps.ts";
 
 Deno.test({
   name: `ProviderExtensionRepository count method with ${testingPERs.length} database entries`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
     const pERCount: number = await providerExtensionRepository.count();
 
-    await testingDatabase.close();
+    testingDatabase.close();
 
     assertEquals(pERCount, testingPERs.length);
   }
@@ -26,12 +27,13 @@ Deno.test({
   name: "ProviderExtensionRepository count method with no database entries",
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
     const pERCount: number = await providerExtensionRepository.count();
 
-    await testingDatabase.close();
+    testingDatabase.close();
 
     assertEquals(pERCount, 0);
   }
@@ -41,13 +43,14 @@ Deno.test({
   name: "ProviderExtensionRepository findByIndex method with index 0",
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIndex(0);
+    const foundPER: ProviderExtensionRecordSchema = await providerExtensionRepository.findByIndex(0);
 
-    await testingDatabase.close();
+    testingDatabase.close();
 
     assertEquals(foundPER.providerIdentifier, testingPERs[0].providerIdentifier);
   }
@@ -57,15 +60,16 @@ Deno.test({
   name: `ProviderExtensionRepository findByIdentifier method with identifier "${testingPERs[0].providerIdentifier}"`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
-    const foundPER: ProviderExtensionRecord = await providerExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier);
+    const foundPER: ProviderExtensionRecordSchema | undefined = await providerExtensionRepository.findByIdentifier(testingPERs[0].providerIdentifier);
 
-    await testingDatabase.close();
+    testingDatabase.close();
 
-    assertEquals(foundPER.providerIdentifier, testingPERs[0].providerIdentifier);
+    assertEquals(foundPER!.providerIdentifier, testingPERs[0].providerIdentifier);
   }
 });
 
@@ -73,23 +77,25 @@ Deno.test({
   name: "ProviderExtensionRepository updateModified method with added domainBlacklist entry",
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
-    const firstPER: ProviderExtensionRecord = await ProviderExtensionRecordModel.first() as ProviderExtensionRecord;
-    const firstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(firstPER.domainBlacklist);
+    const [ firstPER ]: ProviderExtensionRecordSchema[] =
+      await ProviderExtensionRecordModel.mongodbPERCollection.find().toArray() as ProviderExtensionRecordSchema[];
+    const firstPERDomainBlacklist: DomainBlacklistEntry[] = firstPER.domainBlacklist;
 
     firstPERDomainBlacklist.push(newTestingPERDomainBlacklistEntry);
-    firstPER.domainBlacklist = JSON.stringify(firstPERDomainBlacklist);
+    firstPER.domainBlacklist = firstPERDomainBlacklist;
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
     await providerExtensionRepository.updateModified(firstPER);
 
-    const updatedFirstPER: ProviderExtensionRecord = await ProviderExtensionRecordModel.first() as ProviderExtensionRecord;
-    const updatedFirstPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(updatedFirstPER.domainBlacklist);
+    const [ updatedFirstPER ]: ProviderExtensionRecordSchema[] =
+      await ProviderExtensionRecordModel.mongodbPERCollection.find().toArray() as ProviderExtensionRecordSchema[];
 
-    await testingDatabase.close();
+    testingDatabase.close();
 
-    assertArrayIncludes(updatedFirstPERDomainBlacklist, [ newTestingPERDomainBlacklistEntry ]);
+    assertArrayIncludes(updatedFirstPER.domainBlacklist, [ newTestingPERDomainBlacklistEntry ]);
   }
 });

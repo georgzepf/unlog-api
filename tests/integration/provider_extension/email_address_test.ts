@@ -9,7 +9,8 @@ Deno.test({
   name: `GET ${providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path} with valid requestBody`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();
@@ -34,7 +35,7 @@ Deno.test({
         });
 
       testingServer.abort();
-      await testingDatabase.close();
+      testingDatabase.close();
     });
 
     await testingServer.start();
@@ -45,7 +46,8 @@ Deno.test({
   name: `GET ${providerExtensionRoutes.path + providerExtensionRoutes.subRoutes.EMAIL_ADDRESS?.path} with invalid requestBody`,
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
-    await testingDatabase.dropLinkDatabasePERModel();
+    await testingDatabase.connect();
+    await testingDatabase.configureAndDropDatabaseModels();
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();
@@ -61,7 +63,7 @@ Deno.test({
         .expect(500);
 
       testingServer.abort();
-      await testingDatabase.close();
+      testingDatabase.close();
     });
 
     await testingServer.start();

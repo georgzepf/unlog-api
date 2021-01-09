@@ -1,17 +1,17 @@
-import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
+import ProviderExtensionRecordSchema from "../../lib/schemas/provider_extension_record_schema.ts";
 import DomainBlacklistEntry from "../../types/provider_extension/domain_blacklist_entry_interface.ts";
 import EmailAddressRequestBody from "../../types/requests/email_address_request_body_interface.ts";
 
-export const testingPERs: Pick<ProviderExtensionRecord, "providerIdentifier" | "providerDomains" | "domainBlacklist">[] = [
+export const testingPERs: Pick<ProviderExtensionRecordSchema, "providerIdentifier" | "providerDomains" | "domainBlacklist">[] = [
   {
     providerIdentifier: "Provider1Com",
-    providerDomains: JSON.stringify([
+    providerDomains: [
       "provider1-domain1.com",
       "provider1-domain2.com",
       "provider1-domain3.com",
       "provider1-domain4.com"
-    ]),
-    domainBlacklist: JSON.stringify([
+    ],
+    domainBlacklist: [
       {
         domain: "blacklisted-domain1.com",
         providerDomains: [ "provider1-domain1.com", "provider1-domain4.com" ]
@@ -20,19 +20,19 @@ export const testingPERs: Pick<ProviderExtensionRecord, "providerIdentifier" | "
         domain: "blacklisted-domain2.com",
         providerDomains: [ "provider1-domain1.com", "provider1-domain2.com", "provider1-domain3.com" ]
       }
-    ])
+    ]
   },
   {
     providerIdentifier: "Provider2Com",
-    providerDomains: JSON.stringify([
+    providerDomains: [
       "provider2-domain1.com",
       "provider2-domain2.com",
       "provider2-domain3.com",
       "provider2-domain4.com",
       "provider2-domain5.com",
       "provider2-domain6.com"
-    ]),
-    domainBlacklist: JSON.stringify([
+    ],
+    domainBlacklist: [
       {
         domain: "blacklisted-domain1.com",
         providerDomains: [ "provider2-domain4.com", "provider2-domain5.com", "provider2-domain6.com" ]
@@ -41,7 +41,7 @@ export const testingPERs: Pick<ProviderExtensionRecord, "providerIdentifier" | "
         domain: "blacklisted-domain3.com",
         providerDomains: [ "provider2-domain2.com" ]
       }
-    ])
+    ]
   }
 ];
 

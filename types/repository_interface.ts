@@ -3,7 +3,7 @@ export default interface Repository<RecordType> {
 
   findByIndex(index: number): Promise<RecordType>;
 
-  findByIdentifier(identifier: string): Promise<RecordType>;
+  findByIdentifier(identifier: string): Promise<RecordType | undefined>;
 
-  updateModified(record: RecordType): Promise<RecordType>;
+  updateModified(record: RecordType): Promise<void>;
 }

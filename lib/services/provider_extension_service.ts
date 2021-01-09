@@ -1,7 +1,7 @@
 import ProviderDomainRecord from "../../types/provider_extension/provider_domain_record_interface.ts";
 import ProviderExtensionRepository from "../repositories/provider_extension_repository.ts";
 import Repository from "../../types/repository_interface.ts";
-import ProviderExtensionRecord from "../../types/provider_extension/provider_extension_record_interface.ts";
+import ProviderExtensionRecordSchema from "../schemas/provider_extension_record_schema.ts";
 import EmailAddressRequestBody from "../../types/requests/email_address_request_body_interface.ts";
 import EmailAddressRecord from "../../types/email_address/email_address_record_interface.ts";
 import EmailAddress from "../../types/email_address/email_address_interface.ts";
@@ -17,7 +17,7 @@ export default class ProviderExtensionService {
     this.providerExtensionRepository = new ProviderExtensionRepository();
   }
 
-  public async buildEmailAddressRecord<CustomProviderExtensionRepositoryType extends Repository<ProviderExtensionRecord>>(
+  public async buildEmailAddressRecord<CustomProviderExtensionRepositoryType extends Repository<ProviderExtensionRecordSchema>>(
     emailAddressRequestBody: EmailAddressRequestBody,
     customProviderExtensionRepository?: CustomProviderExtensionRepositoryType
   ): Promise<EmailAddressRecord> {
@@ -31,7 +31,7 @@ export default class ProviderExtensionService {
     return { providerIdentifier: this.providerDomainRecord!.providerIdentifier, emailAddress };
   }
 
-  private async selectProviderDomain<CustomProviderExtensionRepositoryType extends Repository<ProviderExtensionRecord>>(
+  private async selectProviderDomain<CustomProviderExtensionRepositoryType extends Repository<ProviderExtensionRecordSchema>>(
     currentDomain: string,
     failedEmailAddressRecords: EmailAddressRecord[],
     customProviderExtensionRepository?: CustomProviderExtensionRepositoryType
@@ -45,12 +45,9 @@ export default class ProviderExtensionService {
       return;
     }
 
-    const randomPER: ProviderExtensionRecord = customProviderExtensionRepository ?
+    const randomPER: ProviderExtensionRecordSchema = customProviderExtensionRepository ?
       await customProviderExtensionRepository.findByIndex(randomPERIndex) :
       await this.providerExtensionRepository.findByIndex(randomPERIndex);
-    const randomPERProviderIdentifier: string = randomPER.providerIdentifier;
-    const randomPERProviderDomains: string[] = JSON.parse(randomPER.providerDomains);
-    const randomPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(randomPER.domainBlacklist);
 
     let excludedPERProviderDomains: string[] = [];
     for (const failedEmailAddressRecord of failedEmailAddressRecords) {
@@ -58,10 +55,10 @@ export default class ProviderExtensionService {
 
       /** DomainBlacklist auto-build implementation: */
       const outdatedPERIdentifier: string = failedEmailAddressRecord.providerIdentifier;
-      const outdatedPER: ProviderExtensionRecord = customProviderExtensionRepository ?
+      const outdatedPER: ProviderExtensionRecordSchema | undefined = customProviderExtensionRepository ?
         await customProviderExtensionRepository.findByIdentifier(outdatedPERIdentifier) :
         await this.providerExtensionRepository.findByIdentifier(outdatedPERIdentifier);
-      const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = JSON.parse(outdatedPER.domainBlacklist);
+      const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = outdatedPER!.domainBlacklist;
 
       /** Complement an already existing blacklist entry. */
       let isOutdatedPERDomainBlacklistModified = false;
@@ -84,21 +81,21 @@ export default class ProviderExtensionService {
 
       /** Update the corresponding ProviderExtensionRecord. */
       if (isOutdatedPERDomainBlacklistModified) {
-        outdatedPER.domainBlacklist = JSON.stringify(outdatedPERDomainBlacklist);
+        outdatedPER!.domainBlacklist = outdatedPERDomainBlacklist;
         customProviderExtensionRepository ?
-          await customProviderExtensionRepository.updateModified(outdatedPER) :
-          await this.providerExtensionRepository.updateModified(outdatedPER);
+          await customProviderExtensionRepository.updateModified(outdatedPER!) :
+          await this.providerExtensionRepository.updateModified(outdatedPER!);
       }
     }
 
-    randomPERDomainBlacklist.forEach((randomPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
+    randomPER.domainBlacklist.forEach((randomPERDomainBlacklistEntry: DomainBlacklistEntry): void => {
       if (randomPERDomainBlacklistEntry.domain === currentDomain) {
         excludedPERProviderDomains = excludedPERProviderDomains.concat(randomPERDomainBlacklistEntry.providerDomains);
       }
     });
 
     const availablePERProviderDomains: string[] = [];
-    randomPERProviderDomains.forEach((randomPERProviderDomain: string): void => {
+    randomPER.providerDomains.forEach((randomPERProviderDomain: string): void => {
       if (!excludedPERProviderDomains.includes(randomPERProviderDomain)) {
         availablePERProviderDomains.push(randomPERProviderDomain);
       }
@@ -107,7 +104,7 @@ export default class ProviderExtensionService {
     const randomAvailablePERProviderDomainsIndex: number = Math.floor(Math.random() * availablePERProviderDomains.length);
     const selectedPERProviderDomain: string = availablePERProviderDomains[randomAvailablePERProviderDomainsIndex];
     this.providerDomainRecord = {
-      providerIdentifier: randomPERProviderIdentifier,
+      providerIdentifier: randomPER.providerIdentifier,
       providerDomain: selectedPERProviderDomain
     };
 
