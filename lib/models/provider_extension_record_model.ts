@@ -1,6 +1,6 @@
 import { MongodbCollection, MongodbDatabase } from "../../deps.ts";
 import ProviderExtensionRecordSchema from "../schemas/provider_extension_record_schema.ts";
-import { mongodbPERCollection } from "../../config/config.ts";
+import { mongodbPERCollectionName } from "../../config/config.ts";
 
 export default class ProviderExtensionRecordModel {
   private static mongodbDatabase: MongodbDatabase;
@@ -9,6 +9,6 @@ export default class ProviderExtensionRecordModel {
 
   public static linkDatabase(mongodbDatabase: MongodbDatabase): void {
     this.mongodbDatabase = mongodbDatabase;
-    this.mongodbPERCollection = this.mongodbDatabase.collection<ProviderExtensionRecordSchema>(mongodbPERCollection);
+    this.mongodbPERCollection = this.mongodbDatabase.collection<ProviderExtensionRecordSchema>(mongodbPERCollectionName);
   }
 }

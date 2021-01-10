@@ -10,7 +10,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();
@@ -47,7 +48,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const testingServer: TestingServer = new TestingServer();

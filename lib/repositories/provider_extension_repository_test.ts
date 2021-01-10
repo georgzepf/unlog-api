@@ -11,7 +11,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
@@ -28,7 +29,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
     const pERCount: number = await providerExtensionRepository.count();
@@ -44,7 +46,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
@@ -61,7 +64,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const providerExtensionRepository: ProviderExtensionRepository = new ProviderExtensionRepository();
@@ -78,7 +82,8 @@ Deno.test({
   fn: async (): Promise<void> => {
     const testingDatabase: TestingDatabase = new TestingDatabase();
     await testingDatabase.connect();
-    await testingDatabase.configureAndDropDatabaseModels();
+    testingDatabase.configureDatabaseModels();
+    await testingDatabase.emptyPERCollection();
     await testingDatabase.feedTestingPERs();
 
     const [ firstPER ]: ProviderExtensionRecordSchema[] =

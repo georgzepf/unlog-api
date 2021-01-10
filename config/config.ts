@@ -8,7 +8,7 @@ export const serverPort: number = parseInt(Deno.env.get("SERVER_PORT")!);
 export const mongodbHost: string = Deno.env.get("MONGODB_HOST")!;
 export const mongodbPort: number = parseInt(Deno.env.get("MONGODB_PORT")!);
 export const mongodbDatabase: string = Deno.env.get("MONGODB_DATABASE")!;
-export const mongodbPERCollection: string = Deno.env.get("MONGODB_PER_COLLECTION")!;
+export const mongodbPERCollectionName: string = Deno.env.get("MONGODB_PER_COLLECTION_NAME")!;
 
 export const providerExtensionRoutes: Routes = {
   path: RoutePaths.PROVIDER_EXTENSION,
