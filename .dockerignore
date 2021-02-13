@@ -1,0 +1,17 @@
+.DS_Store
+.idea
+
+# git folders and files
+.git
+.github
+.gitignore
+
+# unit and integration tests
+tests
+
+# env files
+.env.defaults
+.env.local
+
+# markdown files
+README.md
