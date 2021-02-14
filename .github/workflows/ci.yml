@@ -42,3 +42,6 @@ jobs:
           MONGODB_PORT: ${{ job.services.mongodb.ports[27017] }}
           MONGODB_DATABASE: unlog
           MONGODB_PER_COLLECTION: provider_extension_records_testing
+
+      - name: Build latest image
+        run: docker build -t unlog-api:latest .
