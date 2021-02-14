@@ -1,7 +1,7 @@
 version: "3"
 services:
   unlog-api:
-    image: ghcr.io/unlog-app/unlog-api:v0.1.1-pre
+    image: ghcr.io/unlog-app/unlog-api
     ports:
       - "2021:2021"
     environment:
@@ -29,7 +29,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - $HOME/.docker/config.json:/config.json
-    command: --interval 100
+    command: --interval 100 --cleanup
 networks:
   unlog-api-network:
     driver: bridge
