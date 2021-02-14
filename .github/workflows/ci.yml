@@ -43,5 +43,10 @@ jobs:
           MONGODB_DATABASE: unlog
           MONGODB_PER_COLLECTION: provider_extension_records_testing
 
+      - name: Authenticate to GitHub Container Registry
+        run: |
+          export CR_PAT=${{ secrets.CR_PAT }}
+          echo $CR_PAT | docker login ghcr.io -u unlog-app --password-stdin
+
       - name: Build latest image
         run: docker build -t unlog-api:latest .
