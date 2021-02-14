@@ -1,7 +1,7 @@
 version: "3"
 services:
   unlog-api:
-    image: ghcr.io/unlog-app/unlog-api
+    image: ghcr.io/unlog-app/unlog-api:latest
     ports:
       - "2021:2021"
     environment:
