@@ -1,0 +1,38 @@
+version: "3"
+services:
+  unlog-api:
+    image: ghcr.io/unlog-app/unlog-api:v0.1.1-pre
+    ports:
+      - "2021:2021"
+    environment:
+      - SERVER_PORT=2021
+      - MONGODB_HOST=mongodb
+      - MONGODB_PORT=27017
+      - MONGODB_DATABASE=unlog
+      - MONGODB_PER_COLLECTION_NAME=provider_extension_records
+    networks:
+      - unlog-api-network
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:3.6-xenial
+    ports:
+      - "27017:27017"
+    networks:
+      - unlog-api-network
+    volumes:
+      - mongodb-data:/data/db
+
+  watchtower:
+    image: containrrr/watchtower:1.1.6
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - $HOME/.docker/config.json:/config.json
+    command: --interval 100
+networks:
+  unlog-api-network:
+    driver: bridge
+volumes:
+  mongodb-data:
+    driver: local
