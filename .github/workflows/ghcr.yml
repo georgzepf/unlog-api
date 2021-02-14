@@ -14,13 +14,13 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v2
 
-      - name: Build release image
-        run: docker build -t unlog-api:${GITHUB_REF/refs\/tags\//} .
-
       - name: Authenticate to GitHub Container Registry
         run: |
           export CR_PAT=${{ secrets.CR_PAT }}
           echo $CR_PAT | docker login ghcr.io -u unlog-app --password-stdin
+
+      - name: Build release image
+        run: docker build -t unlog-api:${GITHUB_REF/refs\/tags\//} .
 
       - name: Tag release image
         run: docker tag unlog-api:${GITHUB_REF/refs\/tags\//} ghcr.io/unlog-app/unlog-api:${GITHUB_REF/refs\/tags\//}
