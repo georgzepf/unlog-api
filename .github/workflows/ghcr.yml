@@ -20,10 +20,10 @@ jobs:
           echo $CR_PAT | docker login ghcr.io -u unlog-app --password-stdin
 
       - name: Build release image
-        run: docker build -t unlog-api:latest .
+        run: docker build -t unlog-api:${GITHUB_REF/refs\/tags\//} .
 
       - name: Tag release image
-        run: docker tag unlog-api:latest ghcr.io/unlog-app/unlog-api:latest
+        run: docker tag unlog-api:${GITHUB_REF/refs\/tags\//} ghcr.io/unlog-app/unlog-api:${GITHUB_REF/refs\/tags\//}
 
       - name: Push release image to the GitHub Container Registry
-        run: docker push ghcr.io/unlog-app/unlog-api:latest
+        run: docker push ghcr.io/unlog-app/unlog-api:${GITHUB_REF/refs\/tags\//}
