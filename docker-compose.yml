@@ -1,7 +1,9 @@
 version: "3"
 services:
   unlog-api:
+    container_name: unlog-api_unlog-api-container
     image: ghcr.io/unlog-app/unlog-api:v0.1.2
+    restart: on-failure
     ports:
       - "2021:2021"
     environment:
@@ -16,7 +18,9 @@ services:
       - mongodb
 
   mongodb:
+    container_name: unlog-api_mongodb-container
     image: mongo:3.6-xenial
+    restart: always
     ports:
       - "27017:27017"
     networks:
