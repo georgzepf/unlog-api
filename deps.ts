@@ -3,9 +3,9 @@ export { MongoClient as MongodbClient } from "https://deno.land/x/mongo@v0.22.0/
 export { Collection as MongodbCollection } from "https://deno.land/x/mongo@v0.22.0/src/collection/mod.ts";
 export { Database as MongodbDatabase } from "https://deno.land/x/mongo@v0.22.0/src/database.ts";
 export type { ListDatabaseInfo } from "https://deno.land/x/mongo@v0.22.0/src/types.ts";
-export { Application, Router } from "https://deno.land/x/oak@v6.5.0/mod.ts";
-export type { RouterContext } from "https://deno.land/x/oak@v6.5.0/mod.ts";
-export { delay } from "https://deno.land/std@0.92.0/async/delay.ts";
-export { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "https://deno.land/std@0.92.0/testing/asserts.ts";
-export { superdeno } from "https://deno.land/x/superdeno@4.1.0/mod.ts";
-export type { IResponse } from "https://deno.land/x/superdeno@4.1.0/mod.ts";
+export { Application, Router } from "https://deno.land/x/oak@v7.3.0/mod.ts";
+export type { RouterContext } from "https://deno.land/x/oak@v7.3.0/mod.ts";
+export { delay } from "https://deno.land/std@0.95.0/async/delay.ts";
+export { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "https://deno.land/std@0.95.0/testing/asserts.ts";
+export { superdeno } from "https://deno.land/x/superdeno@4.2.1/mod.ts";
+export type { IResponse } from "https://deno.land/x/superdeno@4.2.1/mod.ts";
