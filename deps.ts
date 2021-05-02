@@ -5,6 +5,8 @@ export { Database as MongodbDatabase } from "https://deno.land/x/mongo@v0.22.0/s
 export type { ListDatabaseInfo } from "https://deno.land/x/mongo@v0.22.0/src/types.ts";
 export { Application, Router } from "https://deno.land/x/oak@v7.3.0/mod.ts";
 export type { RouterContext } from "https://deno.land/x/oak@v7.3.0/mod.ts";
+export { makeExecutableSchema } from "https://deno.land/x/oak_graphql@0.6.2/graphql-tools/schema/makeExecutableSchema.ts";
+export type { IExecutableSchemaDefinition } from "https://deno.land/x/oak_graphql@0.6.2/graphql-tools/schema/types.ts";
 export { delay } from "https://deno.land/std@0.95.0/async/delay.ts";
 export { assert, assertArrayIncludes, assertEquals, assertMatch, assertNotEquals } from "https://deno.land/std@0.95.0/testing/asserts.ts";
 export { superdeno } from "https://deno.land/x/superdeno@4.2.1/mod.ts";
