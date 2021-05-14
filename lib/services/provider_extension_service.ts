@@ -58,7 +58,10 @@ export default class ProviderExtensionService {
       const outdatedPER: ProviderExtensionRecordSchema | undefined = customProviderExtensionRepository ?
         await customProviderExtensionRepository.findByIdentifier(outdatedPERIdentifier) :
         await this.providerExtensionRepository.findByIdentifier(outdatedPERIdentifier);
-      const outdatedPERDomainBlacklist: DomainBlacklistEntry[] = outdatedPER!.domainBlacklist;
+      let outdatedPERDomainBlacklist: DomainBlacklistEntry[] = [];
+      if (outdatedPER) {
+        outdatedPERDomainBlacklist = outdatedPER.domainBlacklist;
+      }
 
       /** Complement an already existing blacklist entry. */
       let isOutdatedPERDomainBlacklistModified = false;
@@ -81,10 +84,12 @@ export default class ProviderExtensionService {
 
       /** Update the corresponding ProviderExtensionRecord. */
       if (isOutdatedPERDomainBlacklistModified) {
-        outdatedPER!.domainBlacklist = outdatedPERDomainBlacklist;
-        customProviderExtensionRepository ?
-          await customProviderExtensionRepository.updateModified(outdatedPER!) :
-          await this.providerExtensionRepository.updateModified(outdatedPER!);
+        if (outdatedPER) {
+          outdatedPER.domainBlacklist = outdatedPERDomainBlacklist;
+          customProviderExtensionRepository ?
+            await customProviderExtensionRepository.updateModified(outdatedPER) :
+            await this.providerExtensionRepository.updateModified(outdatedPER);
+        }
       }
     }
 
